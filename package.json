@@ -1,0 +1,55 @@
+{
+  "name": "pricehawk",
+  "version": "0.1.0",
+  "description": "Open-source AI agent crew for e-commerce sellers: watches competitors, guards your margins and scouts winning products, running on your Claude plan.",
+  "type": "module",
+  "bin": {
+    "pricehawk": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "dashboard",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/cli.js', 0o755)\"",
+    "dev": "tsx src/cli.ts",
+    "demo": "tsx src/cli.ts demo",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build && npm test",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "ecommerce",
+    "dropshipping",
+    "shopify",
+    "price-monitoring",
+    "competitor-tracking",
+    "ai-agent",
+    "multi-agent",
+    "claude",
+    "claude-code",
+    "aliexpress"
+  ],
+  "author": "st9ven",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/st9ven/pricehawk.git"
+  },
+  "homepage": "https://github.com/st9ven/pricehawk#readme",
+  "bugs": {
+    "url": "https://github.com/st9ven/pricehawk/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

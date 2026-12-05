@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricehawk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231C2430'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23F2B705'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%231C2430'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F7F4;
+    --card: #FFFFFF;
+    --ink: #1C2430;
+    --slate: #66717F;
+    --line: #E2E5E0;
+    --eye: #F2B705;
+    --eye-soft: #FFF4CC;
+    --loss: #C8412A;
+    --loss-soft: #FBE9E4;
+    --gain: #1F8A5B;
+    --gain-soft: #E3F3EB;
+    --warn: #B7791F;
+    --radius-l: 14px;
+    --radius-s: 8px;
+    --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--body); }
+  body { font-variant-numeric: tabular-nums; }
+  a { color: inherit; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+  /* top bar */
+  .bar { display: flex; align-items: center; gap: 18px; padding: 14px 28px; border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 5; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 800 20px/1 var(--display); letter-spacing: -0.02em; text-decoration: none; }
+  .logo svg { width: 30px; height: 30px; }
+  .status { display: flex; align-items: center; gap: 8px; color: var(--slate); font-size: 13.5px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--gain); box-shadow: 0 0 0 0 rgba(31,138,91,.5); animation: pulse 2.4s infinite; }
+  .pulse.off { background: var(--slate); animation: none; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(31,138,91,0); } 100% { box-shadow: 0 0 0 0 rgba(31,138,91,0); } }
+  .spacer { flex: 1; }
+  .btn { border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.small { padding: 4px 11px; font-size: 13px; font-weight: 500; }
+  .demo-flag { background: var(--eye-soft); border: 1px solid #F0D886; color: #6B5200; padding: 4px 11px; border-radius: 999px; font-size: 13px; }
+
+  nav { display: flex; gap: 4px; padding: 0 28px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav button { background: none; border: 0; padding: 13px 12px 11px; color: var(--slate); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; font-weight: 500; }
+  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--eye); }
+  nav .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--loss); color: #fff; font-size: 12px; line-height: 19px; text-align: center; }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 28px 80px; }
+  h2 { font: 700 22px/1.2 var(--display); letter-spacing: -0.01em; margin: 0 0 14px; }
+  h3 { font: 600 16px/1.3 var(--body); margin: 0 0 10px; }
+  .muted { color: var(--slate); }
+  .grid { display: grid; gap: 20px; }
+  .two { grid-template-columns: 1.25fr 1fr; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .bar, nav, main { padding-left: 16px; padding-right: 16px; } }
+
+  /* the sighting: today's brief as the hero */
+  .sighting { display: grid; grid-template-columns: 84px 1fr; gap: 26px; padding: 6px 0 34px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+  .eye { width: 84px; height: 84px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .eye span { width: 40px; height: 40px; border-radius: 50%; background: var(--eye); display: grid; place-items: center; transition: transform .6s ease; }
+  .eye span::after { content: ""; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); }
+  .headline { font: 800 clamp(26px, 3.6vw, 42px)/1.08 var(--display); letter-spacing: -0.025em; margin: 0 0 16px; max-width: 26ch; text-wrap: balance; }
+  .brief-body { max-width: 72ch; }
+  .brief-body ul { margin: 0 0 12px; padding-left: 18px; }
+  .brief-body li { margin: 4px 0; }
+  .brief-body .next { font-weight: 600; background: var(--eye-soft); display: inline-block; padding: 6px 12px; border-radius: var(--radius-s); }
+  .brief-meta { color: var(--slate); font-size: 13px; margin-top: 12px; }
+  @media (max-width: 600px) { .sighting { grid-template-columns: 1fr; } .eye { width: 56px; height: 56px; } .eye span { width: 26px; height: 26px; } .eye span::after { width: 11px; height: 11px; } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } .eye span { transition: none; } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--card); margin-bottom: 26px; }
+  .stat { padding: 16px 18px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat .v { font: 700 30px/1 var(--display); letter-spacing: -0.02em; display: flex; align-items: flex-end; gap: 10px; }
+  .stat .l { color: var(--slate); font-size: 13.5px; margin-top: 6px; }
+  .stat.alarm .v { color: var(--loss); }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 18px 20px; }
+  .panel > header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+
+  /* event rows */
+  .ev { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+  .ev:first-of-type { border-top: 0; }
+  .thumb { width: 40px; height: 40px; border-radius: var(--radius-s); background: #EDEFEA center/cover; display: grid; place-items: center; font: 700 14px var(--display); color: var(--slate); overflow: hidden; }
+  .ev .t { font-weight: 500; }
+  .ev .m { color: var(--slate); font-size: 13px; margin-top: 2px; }
+  .ev .acts { display: flex; gap: 6px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+  .s-bad { background: var(--loss-soft); color: var(--loss); }
+  .s-warn { background: #FCF0DA; color: var(--warn); }
+  .s-good { background: var(--gain-soft); color: var(--gain); }
+  .s-info { background: #ECEFF3; color: var(--slate); }
+  .ev.done { opacity: .5; }
+
+  /* margin meter: the floor is the hawk-eye mark */
+  .meter { position: relative; height: 8px; border-radius: 999px; background: #EDEFEA; margin-top: 7px; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--gain); }
+  .meter i.low { background: var(--warn); }
+  .meter i.neg { background: var(--loss); }
+  .meter b { position: absolute; top: -4px; width: 3px; height: 16px; background: var(--ink); border-radius: 2px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--slate); font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  td.num, th.num { text-align: right; }
+  tr:last-child td { border-bottom: 0; }
+  .pname { display: flex; gap: 10px; align-items: center; }
+  .pname .thumb { width: 34px; height: 34px; flex: none; }
+  .down { color: var(--loss); }
+  .up { color: var(--gain); }
+  .strike { text-decoration: line-through; color: var(--slate); font-size: 13px; margin-left: 6px; }
+
+  .stores { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+  @media (max-width: 900px) { .stores { grid-template-columns: 1fr; } }
+  .store { width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+  .store[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--eye); }
+  .store .n { font: 700 17px var(--display); }
+  .store .err { color: var(--loss); font-size: 13px; }
+
+  form.add { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 12px; }
+  form.add label { display: grid; gap: 4px; font-size: 13px; color: var(--slate); }
+  form.add input, form.add select, .search { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius-s); padding: 8px 10px; min-width: 0; }
+  form.add .grow { flex: 1 1 240px; }
+  form.add .w { width: 104px; }
+
+  .opps { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .opp { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 20px; display: grid; gap: 10px; align-content: start; }
+  .opp h3 { font: 700 20px/1.2 var(--display); letter-spacing: -0.01em; margin: 0; }
+  .score { display: flex; gap: 3px; }
+  .score i { width: 14px; height: 6px; border-radius: 3px; background: #E7E9E4; }
+  .score i.on { background: var(--eye); }
+  .opp .action { border-left: 3px solid var(--eye); padding-left: 10px; font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 11px; font-size: 13px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .log { background: var(--ink); color: #D7DCE2; border-radius: var(--radius-l); padding: 16px 18px; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; max-height: 420px; overflow: auto; }
+  .log .ok { color: #8FD3AE; } .log .bad { color: #F2A08F; } .log .dec { color: var(--eye); }
+
+  .empty { padding: 28px 8px; text-align: center; color: var(--slate); }
+  .empty strong { display: block; color: var(--ink); font: 700 18px var(--display); margin-bottom: 4px; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#today" aria-label="Pricehawk home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1C2430"/><circle cx="32" cy="32" r="13" fill="#F2B705"/><circle cx="32" cy="32" r="6" fill="#1C2430"/></svg>
+    pricehawk
+  </a>
+  <span class="status"><span class="pulse" id="pulse"></span><span id="status-text">Connecting…</span></span>
+  <span class="spacer"></span>
+  <span class="demo-flag" id="demo-flag" hidden>Demo data from fictional stores</span>
+  <button class="btn" id="run-btn" type="button">Check now</button>
+</header>
+
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" data-tab="today" aria-selected="true">Today</button>
+  <button role="tab" data-tab="needs">Needs you<span class="count" id="needs-count" hidden></span></button>
+  <button role="tab" data-tab="competitors">Competitors</button>
+  <button role="tab" data-tab="margins">Margins</button>
+  <button role="tab" data-tab="opportunities">Opportunities</button>
+  <button role="tab" data-tab="activity">Activity</button>
+</nav>
+
+<main>
+  <!-- TODAY -->
+  <section data-panel="today">
+    <div class="sighting">
+      <div class="eye" aria-hidden="true"><span id="iris"></span></div>
+      <div>
+        <h1 class="headline" id="headline">Looking around…</h1>
+        <div class="brief-body" id="brief-body"></div>
+        <div class="brief-meta" id="brief-meta"></div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="grid two">
+      <div class="panel">
+        <header><h2>Needs you</h2><button class="btn ghost small" data-goto="needs" type="button">See all</button></header>
+        <div id="today-needs"></div>
+      </div>
+      <div class="panel">
+        <header><h2>Margins at risk</h2><button class="btn ghost small" data-goto="margins" type="button">All margins</button></header>
+        <div id="today-risk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEEDS YOU -->
+  <section data-panel="needs" hidden>
+    <div class="panel">
+      <header><h2>Needs you</h2><button class="btn ghost small" id="clear-needs" type="button">Mark all done</button></header>
+      <p class="muted" style="margin-top:0">Margin problems, supplier issues and competitor price cuts. Nothing is changed in your store; you decide.</p>
+      <div id="needs-list"></div>
+    </div>
+  </section>
+
+  <!-- COMPETITORS -->
+  <section data-panel="competitors" hidden>
+    <div class="stores">
+      <div>
+        <div id="store-list"></div>
+        <div class="panel">
+          <h3>Watch a competitor</h3>
+          <form class="add" id="add-store">
+            <label class="grow">Store URL<input name="url" placeholder="competitor.com" required></label>
+            <button class="btn" type="submit">Watch store</button>
+          </form>
+          <p class="muted" style="font-size:13px;margin:10px 0 0">Shopify stores work out of the box. Other platforms: add single products in Margins.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <header><h2 id="store-title">Products</h2><input class="search" id="product-search" placeholder="Search products" aria-label="Search products"></header>
+        <div id="product-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARGINS -->
+  <section data-panel="margins" hidden>
+    <div class="panel">
+      <header><h2>Margins</h2><span class="muted" style="font-size:13px">Profit per sale after supplier cost, shipping, fees and ads. The dark mark is your minimum.</span></header>
+      <div id="watch-table"></div>
+      <h3 style="margin-top:24px">Guard a product</h3>
+      <form class="add" id="add-watch">
+        <label class="grow">Supplier link (AliExpress, Shopify, any product page) or product name<input name="supplier" placeholder="https://www.aliexpress.com/item/…" required></label>
+        <label>Your price<input class="w" name="sellPrice" type="number" step="0.01" min="0.01" required></label>
+        <label>Cost (optional)<input class="w" name="supplierCost" type="number" step="0.01" min="0"></label>
+        <label>Shipping<input class="w" name="shippingCost" type="number" step="0.01" min="0" value="0"></label>
+        <label>Ads per sale<input class="w" name="adCost" type="number" step="0.01" min="0" value="0"></label>
+        <button class="btn" type="submit">Guard margin</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- OPPORTUNITIES -->
+  <section data-panel="opportunities" hidden>
+    <h2>Opportunities</h2>
+    <p class="muted" style="margin-top:-6px">Products your competitors are proving out: sold by several stores, selling out, restocking or getting more expensive.</p>
+    <div class="opps" id="opps"></div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section data-panel="activity" hidden>
+    <div class="grid two">
+      <div class="panel">
+        <header><h2>Everything the crew saw</h2></header>
+        <div class="chips" id="type-chips"></div>
+        <div id="activity-list" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <h2>Crew log</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const state = { overview: null, stores: [], storeId: null, products: [], typeFilter: null };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cur = () => state.overview?.currency || "USD";
+const money = (n, c = cur()) => n == null ? "—" : new Intl.NumberFormat(undefined, { style: "currency", currency: c, maximumFractionDigits: 2 }).format(n);
+const api = async (path, opts = {}) => {
+  const res = await fetch(path, { ...opts, headers: { "content-type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+};
+const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200); };
+
+function when(ts) {
+  const diff = (Date.now() - Date.parse(ts)) / 1000;
+  if (diff < 90) return "just now";
+  if (diff < 3600) return `${Math.round(diff / 60)} min ago`;
+  if (diff < 86400) return `${Math.round(diff / 3600)} h ago`;
+  return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+function thumb(img, title) {
+  if (img) return `<div class="thumb" style="background-image:url('${esc(img)}')"></div>`;
+  const initials = String(title || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  return `<div class="thumb" aria-hidden="true">${esc(initials)}</div>`;
+}
+function spark(values, { w = 92, h = 26, color = "#1C2430" } = {}) {
+  const v = values.filter((x) => x != null);
+  if (v.length < 2) return "";
+  const min = Math.min(...v), max = Math.max(...v), span = max - min || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1)) * w},${h - 3 - ((x - min) / span) * (h - 6)}`).join(" ");
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+function bars(values, color) {
+  const max = Math.max(1, ...values), w = 6, gap = 3, h = 26;
+  return `<svg width="${values.length * (w + gap)}" height="${h}" aria-hidden="true">${values.map((v, i) => `<rect x="${i * (w + gap)}" y="${h - Math.max(2, (v / max) * h)}" width="${w}" height="${Math.max(2, (v / max) * h)}" rx="2" fill="${v ? color : "#E2E5E0"}"/>`).join("")}</svg>`;
+}
+function md(text) {
+  const lines = String(text || "").split("\n").map((l) => l.trim()).filter(Boolean);
+  let html = "", list = [];
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const flush = () => { if (list.length) { html += `<ul>${list.map((l) => `<li>${inline(l)}</li>`).join("")}</ul>`; list = []; } };
+  lines.slice(1).forEach((l) => {
+    if (/^[-*•]\s/.test(l)) list.push(l.replace(/^[-*•]\s/, ""));
+    else if (l.startsWith("→")) { flush(); html += `<p class="next">${inline(l)}</p>`; }
+    else { flush(); html += `<p>${inline(l)}</p>`; }
+  });
+  flush();
+  return html;
+}
+
+function eventRow(e, actions = true) {
+  const label = state.overview?.eventTypes?.[e.type] || e.type;
+  const where = [e.storeName, e.watchName].filter(Boolean).join(", ");
+  return `<div class="ev ${e.status !== "new" ? "done" : ""}" data-id="${e.id}">
+    ${thumb(e.productImage || e.detail?.image, e.productTitle || e.watchName || e.title)}
+    <div><div class="t">${esc(e.title)}</div>
+      <div class="m"><span class="tag s-${e.severity}">${esc(label)}</span>${esc(where)}${where ? ", " : ""}${when(e.ts)}${e.productUrl ? `, <a href="${esc(e.productUrl)}" target="_blank" rel="noopener">open</a>` : ""}</div>
+      ${e.detail?.suggestedPrice ? `<div class="m">Price for your minimum margin: <strong>${money(e.detail.suggestedPrice)}</strong></div>` : ""}
+    </div>
+    ${actions && e.status === "new" ? `<div class="acts"><button class="btn ghost small" data-status="done" type="button">Done</button><button class="btn ghost small" data-status="dismissed" type="button" aria-label="Dismiss">Dismiss</button></div>` : "<div></div>"}
+  </div>`;
+}
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("[data-status]");
+  if (b) {
+    const row = b.closest("[data-id]");
+    await api(`/api/events/${row.dataset.id}`, { method: "POST", body: { status: b.dataset.status } });
+    row.classList.add("done"); b.parentElement.remove();
+    refreshOverview();
+  }
+  const g = ev.target.closest("[data-goto]");
+  if (g) show(g.dataset.goto);
+});
+
+function marginMeter(pct, floor) {
+  const scale = (x) => Math.max(0, Math.min(100, (x / 60) * 100));
+  const cls = pct < 0 ? "neg" : pct < floor ? "low" : "";
+  return `<div class="meter" title="${pct}% margin, minimum ${floor}%"><i class="${cls}" style="width:${scale(Math.max(pct, 2))}%"></i><b style="left:calc(${scale(floor)}% - 1px)"></b></div>`;
+}
+function riskRow(w) {
+  return `<div class="ev">
+    ${thumb(w.image, w.name)}
+    <div><div class="t">${esc(w.name)}</div>
+      <div class="m">${w.supplierAvailable ? `${w.margin.marginPct}% margin, ${money(w.margin.profit)} per sale` : `<span class="tag s-bad">Supplier out of stock</span>`}${w.costChangePct > 0 ? `, cost up ${w.costChangePct}%` : ""}</div>
+      ${marginMeter(w.margin.marginPct, w.minMarginPct)}
+    </div>
+    <div class="m" style="text-align:right">${w.margin.marginPct < w.minMarginPct ? `Sell at<br><strong>${money(w.targetPrice)}</strong>` : "Margin OK,<br>stock is not"}</div>
+  </div>`;
+}
+
+async function refreshOverview() {
+  const o = state.overview = await api("/api/overview");
+  $("#status-text").textContent = o.demo ? "Demo mode" : `${o.running ? "Crew working" : "Crew online"}, brain: ${o.brain}`;
+  $("#pulse").classList.toggle("off", o.demo);
+  $("#demo-flag").hidden = !o.demo;
+  $("#run-btn").disabled = o.demo || o.running;
+  $("#run-btn").textContent = o.running ? "Checking…" : "Check now";
+  const n = $("#needs-count"); n.hidden = !o.counts.needsYou; n.textContent = o.counts.needsYou;
+
+  if (o.brief) {
+    const text = String(o.brief.detail?.markdown || o.brief.title);
+    $("#headline").textContent = text.split("\n")[0].replace(/^[#*\s]+|\*+$/g, "");
+    $("#brief-body").innerHTML = md(text);
+    $("#brief-meta").textContent = `Brief written ${when(o.brief.ts)} from ${Object.values(o.brief.detail?.counts || {}).reduce((a, b) => a + b, 0)} things the crew noticed.`;
+  } else if (!o.counts.stores && !o.counts.watch) {
+    $("#headline").textContent = "Give the hawk something to watch.";
+    $("#brief-body").innerHTML = `<p>Add a competitor store in <a href="#competitors" data-goto="competitors">Competitors</a>, or a product you sell (or want to sell) in <a href="#margins" data-goto="margins">Margins</a>. The crew checks them on a schedule and writes you a brief here.</p>`;
+    $("#brief-meta").textContent = "";
+  } else {
+    $("#headline").textContent = "Watching. The first brief arrives after the next check.";
+    $("#brief-body").innerHTML = ""; $("#brief-meta").textContent = "";
+  }
+  $("#iris").style.transform = o.counts.needsYou ? "scale(1.12)" : "scale(1)";
+
+  $("#stats").innerHTML = [
+    { v: o.counts.today, l: "Competitor moves in the last day", s: bars(o.series.competitorMoves, "#1C2430") },
+    { v: o.counts.atRisk, l: "Products below your margin", s: bars(o.series.marginAlerts, "#C8412A"), alarm: o.counts.atRisk > 0 },
+    { v: o.counts.products, l: `Products tracked across ${o.counts.stores} store${o.counts.stores === 1 ? "" : "s"}` },
+    { v: o.counts.opportunities, l: "Opportunities to review" },
+  ].map((s) => `<div class="stat ${s.alarm ? "alarm" : ""}"><div class="v">${s.v}${s.s || ""}</div><div class="l">${s.l}</div></div>`).join("");
+
+  $("#today-needs").innerHTML = o.needsYou.length ? o.needsYou.slice(0, 5).map((e) => eventRow(e)).join("") : `<div class="empty"><strong>All clear</strong>No margin or supplier problems right now.</div>`;
+  $("#today-risk").innerHTML = o.atRisk.length ? o.atRisk.map(riskRow).join("") : `<div class="empty"><strong>Margins look healthy</strong>${o.counts.watch ? "Every guarded product is above your minimum." : "Add products in Margins to guard them."}</div>`;
+}
+
+async function loadNeeds() {
+  const list = (await api("/api/events?limit=300")).filter((e) => (e.severity === "bad" || e.severity === "warn") && e.type !== "brief");
+  $("#needs-list").innerHTML = list.length ? list.map((e) => eventRow(e)).join("") : `<div class="empty"><strong>Nothing needs you</strong>The crew will flag margin and supplier problems here.</div>`;
+}
+$("#clear-needs").onclick = async () => {
+  const ids = $$("#needs-list .ev:not(.done)").map((r) => r.dataset.id);
+  if (!ids.length) return;
+  await api("/api/events/bulk", { method: "POST", body: { ids, status: "done" } });
+  toast(`Marked ${ids.length} as done`); loadNeeds(); refreshOverview();
+};
+
+async function loadStores() {
+  state.stores = await api("/api/stores");
+  if (!state.storeId && state.stores[0]) state.storeId = state.stores[0].id;
+  $("#store-list").innerHTML = state.stores.map((s) => `<button class="store" type="button" data-store="${s.id}" aria-pressed="${s.id === state.storeId}">
+    <div class="n">${esc(s.name)}</div>
+    <div class="muted" style="font-size:13.5px">${s.productCount} products, average ${money(s.avgPrice, s.currency || cur())}</div>
+    <div class="muted" style="font-size:13px">${s.outOfStock} sold out, ${s.onSale} on sale, ${s.lastChecked ? `checked ${when(s.lastChecked)}` : "waiting for first check"}</div>
+    ${s.lastError ? `<div class="err">${esc(s.lastError)}</div>` : ""}
+  </button>`).join("") || `<div class="panel empty" style="margin-bottom:10px"><strong>No competitors yet</strong>Paste a store URL below.</div>`;
+  $$("[data-store]").forEach((b) => b.onclick = () => { state.storeId = Number(b.dataset.store); loadStores(); });
+  await loadProducts();
+}
+async function loadProducts() {
+  const s = state.stores.find((x) => x.id === state.storeId);
+  $("#store-title").textContent = s ? s.name : "Products";
+  state.products = s ? await api(`/api/stores/${s.id}/products`) : [];
+  renderProducts();
+}
+function renderProducts() {
+  const q = $("#product-search").value.toLowerCase();
+  const rows = state.products.filter((p) => !q || p.title.toLowerCase().includes(q) || (p.productType || "").toLowerCase().includes(q));
+  if (!rows.length) { $("#product-table").innerHTML = `<div class="empty">${state.products.length ? "No products match your search." : "Products appear here after the first check."}</div>`; return; }
+  $("#product-table").innerHTML = `<table><thead><tr><th>Product</th><th>Type</th><th class="num">Price</th><th>Last 30 changes</th><th>Stock</th></tr></thead><tbody>${rows.map((p) => {
+    const h = (p.history || []).map((x) => x.price);
+    const first = h.find((x) => x != null), trend = first && p.price ? p.price - first : 0;
+    return `<tr><td><div class="pname">${thumb(p.image, p.title)}<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></div></td>
+      <td class="muted">${esc(p.productType || "")}</td>
+      <td class="num"><strong>${money(p.price, p.currency)}</strong>${p.compareAt ? `<span class="strike">${money(p.compareAt, p.currency)}</span>` : ""}</td>
+      <td>${spark(h, { color: trend < 0 ? "#C8412A" : trend > 0 ? "#1F8A5B" : "#66717F" }) || '<span class="muted">steady</span>'}</td>
+      <td>${p.available ? '<span class="tag s-good">In stock</span>' : '<span class="tag s-bad">Sold out</span>'}</td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+$("#product-search").oninput = renderProducts;
+$("#add-store").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  try { const s = await api("/api/stores", { method: "POST", body: { url: f.get("url") } }); toast(`Watching ${s.name}`); ev.target.reset(); state.storeId = s.id; loadStores(); }
+  catch (e) { toast(e.message); }
+};
+
+async function loadWatch() {
+  const list = await api("/api/watch");
+  if (!list.length) { $("#watch-table").innerHTML = `<div class="empty"><strong>No products guarded yet</strong>Paste a supplier link and your price below. No store needed: try "what if I sold this at $29.99?"</div>`; return; }
+  $("#watch-table").innerHTML = `<table><thead><tr><th>Product</th><th class="num">Supplier cost</th><th>Cost trend</th><th class="num">Your price</th><th class="num">Profit</th><th style="min-width:160px">Margin</th><th class="num">Price for minimum</th><th></th></tr></thead><tbody>${list.map((w) => {
+    const costs = w.costHistory.map((x) => x.price);
+    return `<tr><td><div class="pname">${thumb(w.image, w.name)}<div>${w.supplierUrl ? `<a href="${esc(w.supplierUrl)}" target="_blank" rel="noopener">${esc(w.name)}</a>` : esc(w.name)}${w.supplierAvailable ? "" : '<div><span class="tag s-bad">Supplier out of stock</span></div>'}${w.lastError ? `<div class="muted" style="font-size:12.5px">${esc(w.lastError)}</div>` : ""}</div></div></td>
+      <td class="num">${money(w.supplierCost, w.currency)}${w.costChangePct ? `<div class="${w.costChangePct > 0 ? "down" : "up"}" style="font-size:12.5px">${w.costChangePct > 0 ? "+" : ""}${w.costChangePct}%</div>` : ""}</td>
+      <td>${spark(costs, { color: w.costChangePct > 0 ? "#C8412A" : "#1F8A5B" }) || '<span class="muted">steady</span>'}</td>
+      <td class="num">${money(w.sellPrice, w.currency)}</td>
+      <td class="num ${w.margin.profit < 0 ? "down" : ""}">${money(w.margin.profit, w.currency)}</td>
+      <td><strong class="${w.margin.marginPct < w.minMarginPct ? "down" : ""}">${w.margin.marginPct}%</strong>${marginMeter(w.margin.marginPct, w.minMarginPct)}</td>
+      <td class="num">${w.margin.marginPct < w.minMarginPct ? `<strong>${money(w.targetPrice, w.currency)}</strong>` : '<span class="muted">on target</span>'}</td>
+      <td><button class="btn ghost small" data-unwatch="${w.id}" type="button" aria-label="Stop guarding ${esc(w.name)}">Remove</button></td></tr>`;
+  }).join("")}</tbody></table>`;
+  $$("[data-unwatch]").forEach((b) => b.onclick = async () => { try { await api(`/api/watch/${b.dataset.unwatch}`, { method: "DELETE" }); loadWatch(); refreshOverview(); } catch (e) { toast(e.message); } });
+}
+$("#add-watch").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = Object.fromEntries(new FormData(ev.target));
+  const isUrl = /^https?:\/\//.test(f.supplier) || /\.[a-z]{2,}\//i.test(f.supplier);
+  const body = { supplierUrl: isUrl ? f.supplier : null, name: isUrl ? undefined : f.supplier, sellPrice: Number(f.sellPrice), shippingCost: Number(f.shippingCost || 0), adCost: Number(f.adCost || 0) };
+  if (f.supplierCost) body.supplierCost = Number(f.supplierCost);
+  try { const w = await api("/api/watch", { method: "POST", body }); toast(`Guarding ${w.name}`); ev.target.reset(); loadWatch(); refreshOverview(); }
+  catch (e) { toast(e.message); }
+};
+
+async function loadOpps() {
+  const list = (await api("/api/events?types=opportunity&limit=60")).sort((a, b) => (a.status === "new") - (b.status === "new") ? (b.status === "new") - (a.status === "new") : b.ts.slice(0, 10).localeCompare(a.ts.slice(0, 10)) || (b.detail?.score || 0) - (a.detail?.score || 0));
+  $("#opps").innerHTML = list.length ? list.map((e) => {
+    const d = e.detail || {}, score = Math.round(d.score || 0);
+    return `<article class="opp" data-id="${e.id}">
+      <div class="score" aria-label="Score ${score} of 10">${Array.from({ length: 10 }, (_, i) => `<i class="${i < score ? "on" : ""}"></i>`).join("")}</div>
+      <h3>${esc(e.title.replace(/^Opportunity:\s*/, ""))}</h3>
+      <div class="muted">${(d.stores || []).map(esc).join(", ")}${d.priceRange ? `, selling at ${money(d.priceRange[0], d.currency)} to ${money(d.priceRange[1], d.currency)}` : ""}</div>
+      <p style="margin:0">${esc(d.why)}</p>
+      <div class="action">${esc(d.action)}</div>
+      <div class="chips">${(d.signals || []).map((s) => `<span class="chip" style="cursor:default">${esc(s)}</span>`).join("")}</div>
+      ${e.status === "new" ? `<div class="acts" style="display:flex;gap:6px"><button class="btn small" data-status="done" type="button">Worth testing</button><button class="btn ghost small" data-status="dismissed" type="button">Not for me</button></div>` : `<div class="muted" style="font-size:13px">${e.status === "done" ? "Marked worth testing" : "Dismissed"}</div>`}
+    </article>`;
+  }).join("") : `<div class="panel empty"><strong>No opportunities yet</strong>The Scout needs a few days of competitor data. It looks for products several stores sell, sell-outs, restocks and price rises.</div>`;
+}
+
+async function loadActivity() {
+  const types = state.overview?.eventTypes || {};
+  $("#type-chips").innerHTML = [`<button class="chip" type="button" data-type="" aria-pressed="${!state.typeFilter}">All</button>`, ...Object.entries(types).map(([k, v]) => `<button class="chip" type="button" data-type="${k}" aria-pressed="${state.typeFilter === k}">${esc(v)}</button>`)].join("");
+  $$("[data-type]").forEach((b) => b.onclick = () => { state.typeFilter = b.dataset.type || null; loadActivity(); });
+  const list = await api(`/api/events?limit=200${state.typeFilter ? `&types=${state.typeFilter}` : ""}`);
+  $("#activity-list").innerHTML = list.length ? list.map((e) => eventRow(e, false)).join("") : `<div class="empty">Nothing here yet.</div>`;
+  const [logs, runs] = await Promise.all([api("/api/logs"), api("/api/runs")]);
+  const lines = logs.length ? logs : runs.slice().reverse().map((r) => `${new Date(r.ts).toLocaleString()}  Decision: ${r.decision}\n   ${r.ok ? "✓" : "✗"} ${r.summary}`);
+  $("#log").innerHTML = lines.length ? lines.map((l) => esc(l).replace(/(Decision: .*)/, '<span class="dec">$1</span>').replace(/(✓.*)/, '<span class="ok">$1</span>').replace(/(✗.*)/, '<span class="bad">$1</span>')).join("\n").replace(/\n/g, "<br>") : "The crew hasn't run yet.";
+}
+
+const loaders = { today: refreshOverview, needs: loadNeeds, competitors: loadStores, margins: loadWatch, opportunities: loadOpps, activity: loadActivity };
+function show(tab) {
+  $$("nav [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab));
+  if (location.hash !== `#${tab}`) history.replaceState(null, "", `#${tab}`);
+  loaders[tab]().catch((e) => toast(e.message));
+}
+$$("nav [role=tab]").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+$("#run-btn").onclick = async () => {
+  try { const r = await api("/api/run", { method: "POST" }); toast(r.ok ? "Checking competitors and suppliers now" : r.message); refreshOverview(); }
+  catch (e) { toast(e.message); }
+};
+
+refreshOverview().then(() => show((location.hash || "#today").slice(1) in loaders ? location.hash.slice(1) : "today")).catch((e) => { $("#status-text").textContent = "Can't reach Pricehawk. Is it running?"; });
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t in loaders) show(t); });
+setInterval(() => { refreshOverview().catch(() => {}); }, 30_000);
+</script>
+</body>
+</html>

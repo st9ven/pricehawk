@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Demo smoke test
+        shell: bash
+        run: |
+          export PRICEHAWK_HOME="$RUNNER_TEMP/hawk"
+          node dist/cli.js demo --no-open --port 5599 &
+          sleep 4
+          curl -sf http://127.0.0.1:5599/api/overview | grep -q '"demo":true'

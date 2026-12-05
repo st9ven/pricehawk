@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": 7001,
+      "title": "Pet Water Fountain 2L",
+      "handle": "pet-water-fountain",
+      "vendor": "Fictional Pets",
+      "product_type": "Feeding",
+      "published_at": "2026-10-01T10:00:00-05:00",
+      "tags": ["fountain", "cats"],
+      "variants": [
+        { "price": "39.99", "compare_at_price": null, "available": true },
+        { "price": "34.99", "compare_at_price": "49.99", "available": true }
+      ],
+      "images": [{ "src": "https://cdn.example/fountain.jpg" }]
+    },
+    {
+      "id": 7002,
+      "title": "Silicone Lick Mat",
+      "handle": "lick-mat",
+      "vendor": "Fictional Pets",
+      "product_type": "Enrichment",
+      "tags": [],
+      "variants": [
+        { "price": "14.99", "compare_at_price": "14.99", "available": false },
+        { "price": "16.99", "compare_at_price": null, "available": false }
+      ],
+      "images": []
+    }
+  ]
+}
