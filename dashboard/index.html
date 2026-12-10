@@ -194,48 +194,48 @@
 </head>
 <body>
 <header class="bar">
-  <a class="logo" href="#today" aria-label="Pricehawk home">
+  <a class="logo" href="#today" aria-label="Pricehawk home" data-i18n-aria="logoAria">
     <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1C2430"/><circle cx="32" cy="32" r="13" fill="#F2B705"/><circle cx="32" cy="32" r="6" fill="#1C2430"/></svg>
     pricehawk
   </a>
-  <span class="status"><span class="pulse" id="pulse"></span><span id="status-text">Connecting…</span></span>
+  <span class="status"><span class="pulse" id="pulse"></span><span id="status-text" data-i18n="statusConnecting">Connecting…</span></span>
   <span class="spacer"></span>
-  <span class="demo-flag" id="demo-flag" hidden>Demo data from fictional stores</span>
-  <button class="btn ghost" id="setup-btn" type="button" hidden>Setup</button>
-  <button class="btn" id="run-btn" type="button">Check now</button>
+  <span class="demo-flag" id="demo-flag" hidden data-i18n="demoFlag">Demo data from fictional stores</span>
+  <button class="btn ghost" id="setup-btn" type="button" hidden data-i18n="setup">Setup</button>
+  <button class="btn" id="run-btn" type="button" data-i18n="checkNow">Check now</button>
 </header>
 
-<nav role="tablist" aria-label="Sections">
-  <button role="tab" data-tab="today" aria-selected="true">Today</button>
-  <button role="tab" data-tab="needs">Needs you<span class="count" id="needs-count" hidden></span></button>
-  <button role="tab" data-tab="competitors">Competitors</button>
-  <button role="tab" data-tab="margins">Margins</button>
-  <button role="tab" data-tab="opportunities">Opportunities</button>
-  <button role="tab" data-tab="activity">Activity</button>
+<nav role="tablist" aria-label="Sections" data-i18n-aria="navSections">
+  <button role="tab" data-tab="today" aria-selected="true" data-i18n="tabToday">Today</button>
+  <button role="tab" data-tab="needs"><span data-i18n="tabNeeds">Needs you</span><span class="count" id="needs-count" hidden></span></button>
+  <button role="tab" data-tab="competitors" data-i18n="tabCompetitors">Competitors</button>
+  <button role="tab" data-tab="margins" data-i18n="tabMargins">Margins</button>
+  <button role="tab" data-tab="opportunities" data-i18n="tabOpportunities">Opportunities</button>
+  <button role="tab" data-tab="activity" data-i18n="tabActivity">Activity</button>
 </nav>
 
 <main>
   <!-- SETUP -->
   <section data-panel="setup" hidden>
     <div class="setup">
-      <h1 class="intro" id="setup-title">Let's set up your crew.</h1>
-      <p class="muted" id="setup-intro">A few quick steps. No store needed: you can watch competitors and test "what if I sold this" numbers before you sell anything.</p>
+      <h1 class="intro" id="setup-title" data-i18n="setupTitle">Let's set up your crew.</h1>
+      <p class="muted" id="setup-intro" data-i18n="setupIntro">A few quick steps. No store needed: you can watch competitors and test "what if I sold this" numbers before you sell anything.</p>
 
       <div class="step" id="step-1">
         <div class="num" aria-hidden="true">1</div>
         <div>
-          <h2>What do you sell?</h2>
-          <p class="muted">Or what you'd like to sell. The Scout uses it to judge which products fit you.</p>
+          <h2 data-i18n="step1Title">What do you sell?</h2>
+          <p class="muted" data-i18n="step1Text">Or what you'd like to sell. The Scout uses it to judge which products fit you.</p>
           <form id="setup-profile">
             <div class="fields">
-              <label style="grid-column: 1 / -1">Your niche<input name="niche" placeholder="e.g. phone accessories, pet products, home fitness" required></label>
-              <label>Currency<select name="currency"></select></label>
-              <label>Language for briefs<select name="language">
+              <label style="grid-column: 1 / -1"><span data-i18n="nicheLabel">Your niche</span><input name="niche" data-i18n-ph="nichePh" placeholder="e.g. phone accessories, pet products, home fitness" required></label>
+              <label><span data-i18n="currencyLabel">Currency</span><select name="currency"></select></label>
+              <label><span data-i18n="languageLabel">Language for briefs</span><select name="language">
                 <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
                 <option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
-              <label>Minimum margin you accept (%)<input name="minMarginPct" type="number" min="0" max="90" step="1" value="25"></label>
+              <label><span data-i18n="minMarginLabel">Minimum margin you accept (%)</span><input name="minMarginPct" type="number" min="0" max="90" step="1" value="25"></label>
             </div>
-            <div class="row-actions"><button class="btn" type="submit">Save and continue</button></div>
+            <div class="row-actions"><button class="btn" type="submit" data-i18n="saveContinue">Save and continue</button></div>
           </form>
         </div>
       </div>
@@ -243,11 +243,11 @@
       <div class="step" id="step-2">
         <div class="num" aria-hidden="true">2</div>
         <div>
-          <h2>Who are your competitors?</h2>
-          <p class="muted">Paste 2 to 5 store addresses, one per line. Shopify stores work out of the box (most online brands use it).</p>
+          <h2 data-i18n="step2Title">Who are your competitors?</h2>
+          <p class="muted" data-i18n="step2Text">Paste 2 to 5 store addresses, one per line. Shopify stores work out of the box (most online brands use it).</p>
           <form id="setup-stores">
-            <textarea name="urls" placeholder="competitor-one.com&#10;competitor-two.com" aria-label="Competitor store addresses"></textarea>
-            <div class="row-actions"><button class="btn" type="submit">Add stores</button><button class="link-btn" type="button" data-skip="3">Skip for now</button></div>
+            <textarea name="urls" placeholder="competitor-one.com&#10;competitor-two.com" aria-label="Competitor store addresses" data-i18n-ph="storeUrlsPh" data-i18n-aria="storeUrlsAria"></textarea>
+            <div class="row-actions"><button class="btn" type="submit" data-i18n="addStores">Add stores</button><button class="link-btn" type="button" data-skip="3" data-i18n="skipNow">Skip for now</button></div>
           </form>
           <ul class="result" id="store-results"></ul>
         </div>
@@ -256,17 +256,17 @@
       <div class="step" id="step-3">
         <div class="num" aria-hidden="true">3</div>
         <div>
-          <h2>Which products should it guard?</h2>
-          <p class="muted">Paste a supplier link (AliExpress or any product page) and the price you sell it at, or would sell it at. No link? Type a name and the cost.</p>
+          <h2 data-i18n="step3Title">Which products should it guard?</h2>
+          <p class="muted" data-i18n="step3Text">Paste a supplier link (AliExpress or any product page) and the price you sell it at, or would sell it at. No link? Type a name and the cost.</p>
           <form id="setup-product">
             <div class="fields">
-              <label style="grid-column: 1 / -1">Supplier link or product name<input name="supplier" placeholder="https://www.aliexpress.com/item/…" required></label>
-              <label>Your price<input name="sellPrice" type="number" step="0.01" min="0.01" required></label>
-              <label>Cost (optional with a link)<input name="supplierCost" type="number" step="0.01" min="0"></label>
-              <label>Shipping per unit<input name="shippingCost" type="number" step="0.01" min="0" value="0"></label>
-              <label>Ad spend per sale<input name="adCost" type="number" step="0.01" min="0" value="0"></label>
+              <label style="grid-column: 1 / -1"><span data-i18n="supplierLabel">Supplier link or product name</span><input name="supplier" placeholder="https://www.aliexpress.com/item/…" required></label>
+              <label><span data-i18n="yourPrice">Your price</span><input name="sellPrice" type="number" step="0.01" min="0.01" required></label>
+              <label><span data-i18n="costWithLink">Cost (optional with a link)</span><input name="supplierCost" type="number" step="0.01" min="0"></label>
+              <label><span data-i18n="shippingUnit">Shipping per unit</span><input name="shippingCost" type="number" step="0.01" min="0" value="0"></label>
+              <label><span data-i18n="adSpend">Ad spend per sale</span><input name="adCost" type="number" step="0.01" min="0" value="0"></label>
             </div>
-            <div class="row-actions"><button class="btn" type="submit">Add product</button><span class="muted" style="font-size:13px">Add as many as you like.</span></div>
+            <div class="row-actions"><button class="btn" type="submit" data-i18n="addProduct">Add product</button><span class="muted" style="font-size:13px" data-i18n="addMany">Add as many as you like.</span></div>
           </form>
           <ul class="result" id="product-results"></ul>
         </div>
@@ -275,9 +275,9 @@
       <div class="step" id="step-4">
         <div class="num" aria-hidden="true">4</div>
         <div>
-          <h2>Start watching</h2>
+          <h2 data-i18n="step4Title">Start watching</h2>
           <div class="brain" id="brain-box"></div>
-          <div class="row-actions"><button class="btn" id="setup-finish" type="button">Start the crew</button></div>
+          <div class="row-actions"><button class="btn" id="setup-finish" type="button" data-i18n="startCrew">Start the crew</button></div>
         </div>
       </div>
     </div>
@@ -296,11 +296,11 @@
     <div class="stats" id="stats"></div>
     <div class="grid two">
       <div class="panel">
-        <header><h2>Needs you</h2><button class="btn ghost small" data-goto="needs" type="button">See all</button></header>
+        <header><h2 data-i18n="panelNeeds">Needs you</h2><button class="btn ghost small" data-goto="needs" type="button" data-i18n="seeAll">See all</button></header>
         <div id="today-needs"></div>
       </div>
       <div class="panel">
-        <header><h2>Margins at risk</h2><button class="btn ghost small" data-goto="margins" type="button">All margins</button></header>
+        <header><h2 data-i18n="marginsRisk">Margins at risk</h2><button class="btn ghost small" data-goto="margins" type="button" data-i18n="allMargins">All margins</button></header>
         <div id="today-risk"></div>
       </div>
     </div>
@@ -309,8 +309,8 @@
   <!-- NEEDS YOU -->
   <section data-panel="needs" hidden>
     <div class="panel">
-      <header><h2>Needs you</h2><button class="btn ghost small" id="clear-needs" type="button">Mark all done</button></header>
-      <p class="muted" style="margin-top:0">Margin problems, supplier issues and competitor price cuts. Nothing is changed in your store; you decide.</p>
+      <header><h2 data-i18n="panelNeeds">Needs you</h2><button class="btn ghost small" id="clear-needs" type="button" data-i18n="markAllDone">Mark all done</button></header>
+      <p class="muted" style="margin-top:0" data-i18n="needsIntro">Margin problems, supplier issues and competitor price cuts. Nothing is changed in your store; you decide.</p>
       <div id="needs-list"></div>
     </div>
   </section>
@@ -321,16 +321,16 @@
       <div>
         <div id="store-list"></div>
         <div class="panel">
-          <h3>Watch a competitor</h3>
+          <h3 data-i18n="watchCompetitor">Watch a competitor</h3>
           <form class="add" id="add-store">
-            <label class="grow">Store URL<input name="url" placeholder="competitor.com" required></label>
-            <button class="btn" type="submit">Watch store</button>
+            <label class="grow"><span data-i18n="storeUrlLabel">Store URL</span><input name="url" placeholder="competitor.com" required></label>
+            <button class="btn" type="submit" data-i18n="watchStore">Watch store</button>
           </form>
-          <p class="muted" style="font-size:13px;margin:10px 0 0">Shopify stores work out of the box. Other platforms: add single products in Margins.</p>
+          <p class="muted" style="font-size:13px;margin:10px 0 0" data-i18n="shopifyNote">Shopify stores work out of the box. Other platforms: add single products in Margins.</p>
         </div>
       </div>
       <div class="panel">
-        <header><h2 id="store-title">Products</h2><input class="search" id="product-search" placeholder="Search products" aria-label="Search products"></header>
+        <header><h2 id="store-title" data-i18n="productsTitle">Products</h2><input class="search" id="product-search" placeholder="Search products" aria-label="Search products" data-i18n-ph="searchPh" data-i18n-aria="searchAria"></header>
         <div id="product-table"></div>
       </div>
     </div>
@@ -339,24 +339,24 @@
   <!-- MARGINS -->
   <section data-panel="margins" hidden>
     <div class="panel">
-      <header><h2>Margins</h2><span class="muted" style="font-size:13px">Profit per sale after supplier cost, shipping, fees and ads. The dark mark is your minimum.</span></header>
+      <header><h2 data-i18n="marginsTitle">Margins</h2><span class="muted" style="font-size:13px" data-i18n="marginsSub">Profit per sale after supplier cost, shipping, fees and ads. The dark mark is your minimum.</span></header>
       <div id="watch-table"></div>
-      <h3 style="margin-top:24px">Guard a product</h3>
+      <h3 style="margin-top:24px" data-i18n="guardProduct">Guard a product</h3>
       <form class="add" id="add-watch">
-        <label class="grow">Supplier link (AliExpress, Shopify, any product page) or product name<input name="supplier" placeholder="https://www.aliexpress.com/item/…" required></label>
-        <label>Your price<input class="w" name="sellPrice" type="number" step="0.01" min="0.01" required></label>
-        <label>Cost (optional)<input class="w" name="supplierCost" type="number" step="0.01" min="0"></label>
-        <label>Shipping<input class="w" name="shippingCost" type="number" step="0.01" min="0" value="0"></label>
-        <label>Ads per sale<input class="w" name="adCost" type="number" step="0.01" min="0" value="0"></label>
-        <button class="btn" type="submit">Guard margin</button>
+        <label class="grow"><span data-i18n="supplierLongLabel">Supplier link (AliExpress, Shopify, any product page) or product name</span><input name="supplier" placeholder="https://www.aliexpress.com/item/…" required></label>
+        <label><span data-i18n="yourPrice">Your price</span><input class="w" name="sellPrice" type="number" step="0.01" min="0.01" required></label>
+        <label><span data-i18n="costOptional">Cost (optional)</span><input class="w" name="supplierCost" type="number" step="0.01" min="0"></label>
+        <label><span data-i18n="shippingLabel">Shipping</span><input class="w" name="shippingCost" type="number" step="0.01" min="0" value="0"></label>
+        <label><span data-i18n="adsLabel">Ads per sale</span><input class="w" name="adCost" type="number" step="0.01" min="0" value="0"></label>
+        <button class="btn" type="submit" data-i18n="guardMargin">Guard margin</button>
       </form>
     </div>
   </section>
 
   <!-- OPPORTUNITIES -->
   <section data-panel="opportunities" hidden>
-    <h2>Opportunities</h2>
-    <p class="muted" style="margin-top:-6px">Products your competitors are proving out: sold by several stores, selling out, restocking or getting more expensive.</p>
+    <h2 data-i18n="oppsTitle">Opportunities</h2>
+    <p class="muted" style="margin-top:-6px" data-i18n="oppsIntro">Products your competitors are proving out: sold by several stores, selling out, restocking or getting more expensive.</p>
     <div class="opps" id="opps"></div>
   </section>
 
@@ -364,12 +364,12 @@
   <section data-panel="activity" hidden>
     <div class="grid two">
       <div class="panel">
-        <header><h2>Everything the crew saw</h2></header>
+        <header><h2 data-i18n="activityTitle">Everything the crew saw</h2></header>
         <div class="chips" id="type-chips"></div>
         <div id="activity-list" style="margin-top:8px"></div>
       </div>
       <div>
-        <h2>Crew log</h2>
+        <h2 data-i18n="crewLog">Crew log</h2>
         <div class="log" id="log"></div>
       </div>
     </div>
@@ -381,9 +381,360 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const state = { overview: null, stores: [], storeId: null, products: [], typeFilter: null };
+const I18N = {
+  "en": {
+    "statusConnecting": "Connecting…",
+    "demoFlag": "Demo data from fictional stores",
+    "setup": "Setup",
+    "checkNow": "Check now",
+    "checking": "Checking…",
+    "navSections": "Sections",
+    "logoAria": "Pricehawk home",
+    "tabToday": "Today",
+    "tabNeeds": "Needs you",
+    "panelNeeds": "Needs you",
+    "tabCompetitors": "Competitors",
+    "tabMargins": "Margins",
+    "tabOpportunities": "Opportunities",
+    "tabActivity": "Activity",
+    "setupTitle": "Let's set up your crew.",
+    "setupIntro": "A few quick steps. No store needed: you can watch competitors and test \"what if I sold this\" numbers before you sell anything.",
+    "step1Title": "What do you sell?",
+    "step1Text": "Or what you'd like to sell. The Scout uses it to judge which products fit you.",
+    "nicheLabel": "Your niche",
+    "nichePh": "e.g. phone accessories, pet products, home fitness",
+    "currencyLabel": "Currency",
+    "languageLabel": "Language for briefs",
+    "minMarginLabel": "Minimum margin you accept (%)",
+    "saveContinue": "Save and continue",
+    "save": "Save",
+    "step2Title": "Who are your competitors?",
+    "step2Text": "Paste 2 to 5 store addresses, one per line. Shopify stores work out of the box (most online brands use it).",
+    "storeUrlsAria": "Competitor store addresses",
+    "storeUrlsPh": "competitor-one.com\ncompetitor-two.com",
+    "addStores": "Add stores",
+    "skipNow": "Skip for now",
+    "step3Title": "Which products should it guard?",
+    "step3Text": "Paste a supplier link (AliExpress or any product page) and the price you sell it at, or would sell it at. No link? Type a name and the cost.",
+    "supplierLabel": "Supplier link or product name",
+    "yourPrice": "Your price",
+    "costWithLink": "Cost (optional with a link)",
+    "shippingUnit": "Shipping per unit",
+    "adSpend": "Ad spend per sale",
+    "addProduct": "Add product",
+    "addMany": "Add as many as you like.",
+    "step4Title": "Start watching",
+    "startCrew": "Start the crew",
+    "seeAll": "See all",
+    "allMargins": "All margins",
+    "marginsRisk": "Margins at risk",
+    "markAllDone": "Mark all done",
+    "needsIntro": "Margin problems, supplier issues and competitor price cuts. Nothing is changed in your store; you decide.",
+    "watchCompetitor": "Watch a competitor",
+    "storeUrlLabel": "Store URL",
+    "watchStore": "Watch store",
+    "shopifyNote": "Shopify stores work out of the box. Other platforms: add single products in Margins.",
+    "productsTitle": "Products",
+    "searchPh": "Search products",
+    "searchAria": "Search products",
+    "marginsTitle": "Margins",
+    "marginsSub": "Profit per sale after supplier cost, shipping, fees and ads. The dark mark is your minimum.",
+    "guardProduct": "Guard a product",
+    "supplierLongLabel": "Supplier link (AliExpress, Shopify, any product page) or product name",
+    "costOptional": "Cost (optional)",
+    "shippingLabel": "Shipping",
+    "adsLabel": "Ads per sale",
+    "guardMargin": "Guard margin",
+    "oppsTitle": "Opportunities",
+    "oppsIntro": "Products your competitors are proving out: sold by several stores, selling out, restocking or getting more expensive.",
+    "activityTitle": "Everything the crew saw",
+    "crewLog": "Crew log",
+    "checkFinished": "Check finished",
+    "demoMode": "Demo mode",
+    "crewWorking": "Crew working",
+    "crewOnline": "Crew online",
+    "brainLabel": "brain",
+    "briefMeta": "Brief written {when} from {n} things the crew noticed.",
+    "headlineEmpty": "Give the hawk something to watch.",
+    "setupLink": "Run the 2-minute setup",
+    "setupBody": "to add competitors and products. The crew checks them on a schedule and writes you a brief here.",
+    "headlineWatching": "Watching. The first brief arrives after the next check.",
+    "statMoves": "Competitor moves in the last day",
+    "statAtRisk": "Products below your margin",
+    "statProducts": "Products tracked across {n} store{s}",
+    "statOpps": "Opportunities to review",
+    "emptyAllClear": "All clear",
+    "emptyAllClearBody": "No margin or supplier problems right now.",
+    "emptyMarginsHealthy": "Margins look healthy",
+    "emptyMarginsHealthyBody": "Every guarded product is above your minimum.",
+    "emptyMarginsAdd": "Add products in Margins to guard them.",
+    "emptyNothingNeeds": "Nothing needs you",
+    "emptyNothingNeedsBody": "The crew will flag margin and supplier problems here.",
+    "doneBtn": "Done",
+    "dismissBtn": "Dismiss",
+    "openLink": "open",
+    "minMarginPrice": "Price for your minimum margin:",
+    "supplierOOS": "Supplier out of stock",
+    "costUp": ", cost up {n}%",
+    "sellAt": "Sell at",
+    "marginOkStock": "Margin OK,<br>stock is not",
+    "justNow": "just now",
+    "minAgo": "{n} min ago",
+    "hAgo": "{n} h ago",
+    "markedDoneOne": "Marked 1 as done",
+    "markedDoneMany": "Marked {n} as done",
+    "storeProducts": "{n} products, average {m}",
+    "storeStockChecked": "{o} sold out, {s} on sale, checked {w}",
+    "storeStockWaiting": "{o} sold out, {s} on sale, waiting for first check",
+    "noCompetitors": "No competitors yet",
+    "pasteStoreBelow": "Paste a store URL below.",
+    "noProductsMatch": "No products match your search.",
+    "productsAfterCheck": "Products appear here after the first check.",
+    "thProduct": "Product",
+    "thType": "Type",
+    "thPrice": "Price",
+    "thChanges": "Last 30 changes",
+    "thStock": "Stock",
+    "steady": "steady",
+    "inStock": "In stock",
+    "soldOut": "Sold out",
+    "watchingName": "Watching {n}",
+    "noGuarded": "No products guarded yet",
+    "noGuardedBody": "Paste a supplier link and your price below. No store needed: try \"what if I sold this at $29.99?\"",
+    "thSupplierCost": "Supplier cost",
+    "thCostTrend": "Cost trend",
+    "thYourPrice": "Your price",
+    "thProfit": "Profit",
+    "thMargin": "Margin",
+    "thPriceMin": "Price for minimum",
+    "onTarget": "on target",
+    "removeBtn": "Remove",
+    "stopGuarding": "Stop guarding {n}",
+    "guardingName": "Guarding {n}",
+    "scoreOf": "Score {n} of 10",
+    "sellingAt": ", selling at {a} to {b}",
+    "worthTesting": "Worth testing",
+    "notForMe": "Not for me",
+    "markedWorth": "Marked worth testing",
+    "dismissed": "Dismissed",
+    "noOpps": "No opportunities yet",
+    "noOppsBody": "The Scout needs a few days of competitor data. It looks for products several stores sell, sell-outs, restocks and price rises.",
+    "allChip": "All",
+    "nothingHere": "Nothing here yet.",
+    "crewNotRun": "The crew hasn't run yet.",
+    "yourSetup": "Your setup",
+    "setupConfigured": "Pricehawk is watching {s} competitor{c} and {w} product{p}. Change anything below; it applies from the next check.",
+    "brainOffTitle": "Pricehawk works without AI.",
+    "brainOffBody": "It will track prices, stock and margins and rank opportunities with simple rules.",
+    "brainOffCta": "To get written briefs and smarter picks on the Claude plan you already have: install <a href=\"https://claude.com/claude-code\" target=\"_blank\" rel=\"noopener\">Claude Code</a>, run <code>claude</code> once to sign in, then restart Pricehawk.",
+    "brainOnTitle": "✓ Claude is connected",
+    "brainOnBody": "Your crew will write briefs and judge opportunities in your language.",
+    "pasteStore": "Paste at least one store address",
+    "checkingStores": "Checking stores…",
+    "checkingUrl": "{u}: checking…",
+    "storeAdded": "{n} added ({p})",
+    "noLinkCost": "Without a link, add the cost so the margin can be calculated",
+    "readingSupplier": "Reading supplier…",
+    "productCostMargin": "{n}: cost {c}, margin {m}%",
+    "costTip": " Tip: type the cost yourself and try again.",
+    "addFirst": "Add at least one competitor or one product first",
+    "crewChecking": "The crew is checking everything now. The first check saves a baseline; changes show up from the next one.",
+    "checkingNow": "Checking competitors and suppliers now",
+    "cantReach": "Can't reach Pricehawk. Is it running?",
+    "marginPctTitle": "{p}% margin, minimum {f}%",
+    "marginLine": "{p}% margin, {m} per sale"
+  },
+  "es": {
+    "statusConnecting": "Conectando…",
+    "demoFlag": "Datos de demostración de tiendas ficticias",
+    "setup": "Configuración",
+    "checkNow": "Revisar ahora",
+    "checking": "Revisando…",
+    "navSections": "Secciones",
+    "logoAria": "Inicio de Pricehawk",
+    "tabToday": "Hoy",
+    "tabNeeds": "Pendientes",
+    "panelNeeds": "Necesitan atención",
+    "tabCompetitors": "Competidores",
+    "tabMargins": "Márgenes",
+    "tabOpportunities": "Oportunidades",
+    "tabActivity": "Actividad",
+    "setupTitle": "Vamos a configurar tu equipo.",
+    "setupIntro": "Unos pasos rápidos. No necesitas tienda: puedes vigilar competidores y probar números de \"¿qué pasaría si vendiera esto?\" antes de vender nada.",
+    "step1Title": "¿Qué vendes?",
+    "step1Text": "O lo que te gustaría vender. El Scout lo usa para juzgar qué productos te convienen.",
+    "nicheLabel": "Tu nicho",
+    "nichePh": "p. ej., accesorios para celular, productos para mascotas, fitness en casa",
+    "currencyLabel": "Moneda",
+    "languageLabel": "Idioma de los resúmenes",
+    "minMarginLabel": "Margen mínimo que aceptas (%)",
+    "saveContinue": "Guardar y continuar",
+    "save": "Guardar",
+    "step2Title": "¿Quiénes son tus competidores?",
+    "step2Text": "Pega de 2 a 5 direcciones de tiendas, una por línea. Las tiendas de Shopify funcionan sin configuración (la mayoría de las marcas en línea las usan).",
+    "storeUrlsAria": "Direcciones de tiendas competidoras",
+    "storeUrlsPh": "competitor-one.com\ncompetitor-two.com",
+    "addStores": "Agregar tiendas",
+    "skipNow": "Omitir por ahora",
+    "step3Title": "¿Qué productos debe vigilar?",
+    "step3Text": "Pega un enlace de proveedor (AliExpress o cualquier página de producto) y el precio al que lo vendes, o lo venderías. ¿Sin enlace? Escribe un nombre y el costo.",
+    "supplierLabel": "Enlace de proveedor o nombre del producto",
+    "yourPrice": "Tu precio",
+    "costWithLink": "Costo (opcional con enlace)",
+    "shippingUnit": "Envío por unidad",
+    "adSpend": "Gasto en anuncios por venta",
+    "addProduct": "Agregar producto",
+    "addMany": "Agrega todos los que quieras.",
+    "step4Title": "Empezar a vigilar",
+    "startCrew": "Poner al equipo en marcha",
+    "seeAll": "Ver todo",
+    "allMargins": "Todos los márgenes",
+    "marginsRisk": "Márgenes en riesgo",
+    "markAllDone": "Marcar todo como hecho",
+    "needsIntro": "Problemas de margen, problemas con proveedores y rebajas de precios de la competencia. Nada cambia en tu tienda; tú decides.",
+    "watchCompetitor": "Vigilar a un competidor",
+    "storeUrlLabel": "URL de la tienda",
+    "watchStore": "Vigilar tienda",
+    "shopifyNote": "Las tiendas de Shopify funcionan sin configuración. Otras plataformas: agrega productos sueltos en Márgenes.",
+    "productsTitle": "Productos",
+    "searchPh": "Buscar productos",
+    "searchAria": "Buscar productos",
+    "marginsTitle": "Márgenes",
+    "marginsSub": "Ganancia por venta después del costo del proveedor, el envío, las comisiones y los anuncios. La marca oscura es tu mínimo.",
+    "guardProduct": "Proteger un producto",
+    "supplierLongLabel": "Enlace de proveedor (AliExpress, Shopify, cualquier página de producto) o nombre del producto",
+    "costOptional": "Costo (opcional)",
+    "shippingLabel": "Envío",
+    "adsLabel": "Anuncios por venta",
+    "guardMargin": "Proteger margen",
+    "oppsTitle": "Oportunidades",
+    "oppsIntro": "Productos que tus competidores están validando: los venden varias tiendas, se agotan, se reponen o suben de precio.",
+    "activityTitle": "Todo lo que vio el equipo",
+    "crewLog": "Registro del equipo",
+    "checkFinished": "Revisión terminada",
+    "demoMode": "Modo de demostración",
+    "crewWorking": "Equipo trabajando",
+    "crewOnline": "Equipo en línea",
+    "brainLabel": "cerebro",
+    "briefMeta": "Resumen escrito {when} a partir de {n} cosas que notó el equipo.",
+    "headlineEmpty": "Dale algo que vigilar al halcón.",
+    "setupLink": "Haz la configuración de 2 minutos",
+    "setupBody": "para agregar competidores y productos. El equipo los revisa en un horario y te escribe un resumen aquí.",
+    "headlineWatching": "Vigilando. El primer resumen llega después de la próxima revisión.",
+    "statMoves": "Movimientos de competidores en el último día",
+    "statAtRisk": "Productos por debajo de tu margen",
+    "statProducts": "Productos vigilados en {n} tienda{s}",
+    "statOpps": "Oportunidades por revisar",
+    "emptyAllClear": "Todo despejado",
+    "emptyAllClearBody": "Sin problemas de margen o de proveedor por ahora.",
+    "emptyMarginsHealthy": "Los márgenes se ven sanos",
+    "emptyMarginsHealthyBody": "Cada producto protegido está por encima de tu mínimo.",
+    "emptyMarginsAdd": "Agrega productos en Márgenes para protegerlos.",
+    "emptyNothingNeeds": "Nada necesita tu atención",
+    "emptyNothingNeedsBody": "El equipo marcará aquí los problemas de margen y de proveedor.",
+    "doneBtn": "Hecho",
+    "dismissBtn": "Descartar",
+    "openLink": "abrir",
+    "minMarginPrice": "Precio para tu margen mínimo:",
+    "supplierOOS": "Proveedor sin existencias",
+    "costUp": ", costo subió {n}%",
+    "sellAt": "Vende a",
+    "marginOkStock": "Margen OK,<br>sin stock",
+    "justNow": "ahora mismo",
+    "minAgo": "hace {n} min",
+    "hAgo": "hace {n} h",
+    "markedDoneOne": "Marcado 1 como hecho",
+    "markedDoneMany": "Marcados {n} como hechos",
+    "storeProducts": "{n} productos, promedio {m}",
+    "storeStockChecked": "{o} agotados, {s} en oferta, revisado {w}",
+    "storeStockWaiting": "{o} agotados, {s} en oferta, esperando la primera revisión",
+    "noCompetitors": "Aún no hay competidores",
+    "pasteStoreBelow": "Pega la URL de una tienda abajo.",
+    "noProductsMatch": "Ningún producto coincide con tu búsqueda.",
+    "productsAfterCheck": "Los productos aparecen aquí después de la primera revisión.",
+    "thProduct": "Producto",
+    "thType": "Tipo",
+    "thPrice": "Precio",
+    "thChanges": "Últimos 30 cambios",
+    "thStock": "Stock",
+    "steady": "sin cambios",
+    "inStock": "En stock",
+    "soldOut": "Agotado",
+    "watchingName": "Vigilando {n}",
+    "noGuarded": "Aún no hay productos protegidos",
+    "noGuardedBody": "Pega un enlace de proveedor y tu precio abajo. No necesitas tienda: prueba \"¿qué pasaría si vendiera esto a $29.99?\"",
+    "thSupplierCost": "Costo del proveedor",
+    "thCostTrend": "Tendencia del costo",
+    "thYourPrice": "Tu precio",
+    "thProfit": "Ganancia",
+    "thMargin": "Margen",
+    "thPriceMin": "Precio para el mínimo",
+    "onTarget": "en objetivo",
+    "removeBtn": "Quitar",
+    "stopGuarding": "Dejar de proteger {n}",
+    "guardingName": "Protegiendo {n}",
+    "scoreOf": "Puntuación {n} de 10",
+    "sellingAt": ", se vende de {a} a {b}",
+    "worthTesting": "Vale la pena probarlo",
+    "notForMe": "No es para mí",
+    "markedWorth": "Marcado como que vale la pena probarlo",
+    "dismissed": "Descartado",
+    "noOpps": "Aún no hay oportunidades",
+    "noOppsBody": "El Scout necesita unos días de datos de competidores. Busca productos que venden varias tiendas, agotamientos, reposiciones y subidas de precio.",
+    "allChip": "Todos",
+    "nothingHere": "Nada por aquí todavía.",
+    "crewNotRun": "El equipo aún no ha corrido.",
+    "yourSetup": "Tu configuración",
+    "setupConfigured": "Pricehawk está vigilando {s} competidor{c} y {w} producto{p}. Cambia lo que quieras abajo; se aplica desde la próxima revisión.",
+    "brainOffTitle": "Pricehawk funciona sin IA.",
+    "brainOffBody": "Vigilará precios, stock y márgenes y ordenará las oportunidades con reglas simples.",
+    "brainOffCta": "Para recibir resúmenes escritos y mejores elecciones con el plan de Claude que ya tienes: instala <a href=\"https://claude.com/claude-code\" target=\"_blank\" rel=\"noopener\">Claude Code</a>, ejecuta <code>claude</code> una vez para iniciar sesión y reinicia Pricehawk.",
+    "brainOnTitle": "✓ Claude está conectado",
+    "brainOnBody": "Tu equipo escribirá resúmenes y evaluará oportunidades en tu idioma.",
+    "pasteStore": "Pega al menos una dirección de tienda",
+    "checkingStores": "Revisando tiendas…",
+    "checkingUrl": "{u}: revisando…",
+    "storeAdded": "{n} agregado ({p})",
+    "noLinkCost": "Sin enlace, agrega el costo para poder calcular el margen",
+    "readingSupplier": "Leyendo proveedor…",
+    "productCostMargin": "{n}: costo {c}, margen {m}%",
+    "costTip": " Consejo: escribe el costo tú mismo e inténtalo de nuevo.",
+    "addFirst": "Agrega al menos un competidor o un producto primero",
+    "crewChecking": "El equipo está revisando todo ahora. La primera revisión guarda una base; los cambios aparecen a partir de la siguiente.",
+    "checkingNow": "Revisando competidores y proveedores ahora",
+    "cantReach": "No se puede contactar a Pricehawk. ¿Está corriendo?",
+    "marginPctTitle": "{p}% de margen, mínimo {f}%",
+    "marginLine": "{p}% de margen, {m} por venta"
+  }
+};
+
+let uiLang = "en";
+function resolveLang(setting) {
+  const s = String(setting || "").slice(0, 2).toLowerCase();
+  if (s === "es" || s === "en") return s;
+  const b = (navigator.language || "en").slice(0, 2).toLowerCase();
+  return b === "es" ? "es" : "en";
+}
+function t(key, vars) {
+  let s = (I18N[uiLang] && I18N[uiLang][key]) || I18N.en[key] || key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.split("{" + k + "}").join(String(v));
+  return s;
+}
+function applyI18n() {
+  document.documentElement.lang = uiLang;
+  $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+}
+async function loadUiLang() {
+  try { const st = await api("/api/settings"); uiLang = resolveLang(st.language); }
+  catch { uiLang = resolveLang(); }
+  applyI18n();
+}
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const cur = () => state.overview?.currency || "USD";
-const money = (n, c = cur()) => n == null ? "—" : new Intl.NumberFormat(undefined, { style: "currency", currency: c, maximumFractionDigits: 2 }).format(n);
+const money = (n, c = cur()) => n == null ? "—" : new Intl.NumberFormat(uiLang === "es" ? "es" : undefined, { style: "currency", currency: c, maximumFractionDigits: 2 }).format(n);
 const api = async (path, opts = {}) => {
   const res = await fetch(path, { ...opts, headers: { "content-type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined });
   const data = await res.json();
@@ -394,10 +745,10 @@ const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList
 
 function when(ts) {
   const diff = (Date.now() - Date.parse(ts)) / 1000;
-  if (diff < 90) return "just now";
-  if (diff < 3600) return `${Math.round(diff / 60)} min ago`;
-  if (diff < 86400) return `${Math.round(diff / 3600)} h ago`;
-  return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  if (diff < 90) return t("justNow");
+  if (diff < 3600) return t("minAgo", { n: Math.round(diff / 60) });
+  if (diff < 86400) return t("hAgo", { n: Math.round(diff / 3600) });
+  return new Date(ts).toLocaleDateString(uiLang === "es" ? "es" : undefined, { month: "short", day: "numeric" });
 }
 function thumb(img, title) {
   if (img && !/^https?:\/\//i.test(String(img))) img = null; // only real image links
@@ -436,10 +787,10 @@ function eventRow(e, actions = true) {
   return `<div class="ev ${e.status !== "new" ? "done" : ""}" data-id="${e.id}">
     ${thumb(e.productImage || e.detail?.image, e.productTitle || e.watchName || e.title)}
     <div><div class="t">${esc(e.title)}</div>
-      <div class="m"><span class="tag s-${e.severity}">${esc(label)}</span>${esc(where)}${where ? ", " : ""}${when(e.ts)}${e.productUrl ? `, <a href="${esc(e.productUrl)}" target="_blank" rel="noopener">open</a>` : ""}</div>
-      ${e.detail?.suggestedPrice ? `<div class="m">Price for your minimum margin: <strong>${money(e.detail.suggestedPrice)}</strong></div>` : ""}
+      <div class="m"><span class="tag s-${e.severity}">${esc(label)}</span>${esc(where)}${where ? ", " : ""}${when(e.ts)}${e.productUrl ? `, <a href="${esc(e.productUrl)}" target="_blank" rel="noopener">${t("openLink")}</a>` : ""}</div>
+      ${e.detail?.suggestedPrice ? `<div class="m">${t("minMarginPrice")} <strong>${money(e.detail.suggestedPrice)}</strong></div>` : ""}
     </div>
-    ${actions && e.status === "new" ? `<div class="acts"><button class="btn ghost small" data-status="done" type="button">Done</button><button class="btn ghost small" data-status="dismissed" type="button" aria-label="Dismiss">Dismiss</button></div>` : "<div></div>"}
+    ${actions && e.status === "new" ? `<div class="acts"><button class="btn ghost small" data-status="done" type="button">${t("doneBtn")}</button><button class="btn ghost small" data-status="dismissed" type="button" aria-label="${t("dismissBtn")}">${t("dismissBtn")}</button></div>` : "<div></div>"}
   </div>`;
 }
 document.addEventListener("click", async (ev) => {
@@ -457,16 +808,16 @@ document.addEventListener("click", async (ev) => {
 function marginMeter(pct, floor) {
   const scale = (x) => Math.max(0, Math.min(100, (x / 60) * 100));
   const cls = pct < 0 ? "neg" : pct < floor ? "low" : "";
-  return `<div class="meter" title="${pct}% margin, minimum ${floor}%"><i class="${cls}" style="width:${scale(Math.max(pct, 2))}%"></i><b style="left:calc(${scale(floor)}% - 1px)"></b></div>`;
+  return `<div class="meter" title="${t("marginPctTitle", { p: pct, f: floor })}"><i class="${cls}" style="width:${scale(Math.max(pct, 2))}%"></i><b style="left:calc(${scale(floor)}% - 1px)"></b></div>`;
 }
 function riskRow(w) {
   return `<div class="ev">
     ${thumb(w.image, w.name)}
     <div><div class="t">${esc(w.name)}</div>
-      <div class="m">${w.supplierAvailable ? `${w.margin.marginPct}% margin, ${money(w.margin.profit)} per sale` : `<span class="tag s-bad">Supplier out of stock</span>`}${w.costChangePct > 0 ? `, cost up ${w.costChangePct}%` : ""}</div>
+      <div class="m">${w.supplierAvailable ? t("marginLine", { p: w.margin.marginPct, m: money(w.margin.profit) }) : `<span class="tag s-bad">${t("supplierOOS")}</span>`}${w.costChangePct > 0 ? t("costUp", { n: w.costChangePct }) : ""}</div>
       ${marginMeter(w.margin.marginPct, w.minMarginPct)}
     </div>
-    <div class="m" style="text-align:right">${w.margin.marginPct < w.minMarginPct ? `Sell at<br><strong>${money(w.targetPrice)}</strong>` : "Margin OK,<br>stock is not"}</div>
+    <div class="m" style="text-align:right">${w.margin.marginPct < w.minMarginPct ? `${t("sellAt")}<br><strong>${money(w.targetPrice)}</strong>` : t("marginOkStock")}</div>
   </div>`;
 }
 
@@ -481,53 +832,53 @@ async function refreshOverview() {
       if (state.tab === "activity") loadActivity().catch(() => {});
     }, 3000);
   } else if (wasRunning) {
-    toast("Check finished");
+    toast(t("checkFinished"));
     if (state.tab && state.tab !== "today" && loaders[state.tab]) loaders[state.tab]().catch(() => {});
   }
   wasRunning = o.running;
-  $("#status-text").textContent = o.demo ? "Demo mode" : `${o.running ? "Crew working" : "Crew online"}, brain: ${o.brain}`;
+  $("#status-text").textContent = o.demo ? t("demoMode") : `${o.running ? t("crewWorking") : t("crewOnline")}, ${t("brainLabel")}: ${o.brain}`;
   $("#pulse").classList.toggle("off", o.demo);
   $("#demo-flag").hidden = !o.demo;
   $("#setup-btn").hidden = o.demo;
   $("#run-btn").disabled = o.demo || o.running;
-  $("#run-btn").textContent = o.running ? "Checking…" : "Check now";
+  $("#run-btn").textContent = o.running ? t("checking") : t("checkNow");
   const n = $("#needs-count"); n.hidden = !o.counts.needsYou; n.textContent = o.counts.needsYou;
 
   if (o.brief) {
     const text = String(o.brief.detail?.markdown || o.brief.title);
     $("#headline").textContent = text.split("\n")[0].replace(/^[#*\s]+|\*+$/g, "");
     $("#brief-body").innerHTML = md(text);
-    $("#brief-meta").textContent = `Brief written ${when(o.brief.ts)} from ${Object.values(o.brief.detail?.counts || {}).reduce((a, b) => a + b, 0)} things the crew noticed.`;
+    $("#brief-meta").textContent = t("briefMeta", { when: when(o.brief.ts), n: Object.values(o.brief.detail?.counts || {}).reduce((a, b) => a + b, 0) });
   } else if (!o.counts.stores && !o.counts.watch) {
-    $("#headline").textContent = "Give the hawk something to watch.";
-    $("#brief-body").innerHTML = `<p><a href="#setup" data-goto="setup">Run the 2-minute setup</a> to add competitors and products. The crew checks them on a schedule and writes you a brief here.</p>`;
+    $("#headline").textContent = t("headlineEmpty");
+    $("#brief-body").innerHTML = `<p><a href="#setup" data-goto="setup">${t("setupLink")}</a> ${t("setupBody")}</p>`;
     $("#brief-meta").textContent = "";
   } else {
-    $("#headline").textContent = "Watching. The first brief arrives after the next check.";
+    $("#headline").textContent = t("headlineWatching");
     $("#brief-body").innerHTML = ""; $("#brief-meta").textContent = "";
   }
   $("#iris").style.transform = o.counts.needsYou ? "scale(1.12)" : "scale(1)";
 
   $("#stats").innerHTML = [
-    { v: o.counts.today, l: "Competitor moves in the last day", s: bars(o.series.competitorMoves, "#1C2430") },
-    { v: o.counts.atRisk, l: "Products below your margin", s: bars(o.series.marginAlerts, "#C8412A"), alarm: o.counts.atRisk > 0 },
-    { v: o.counts.products, l: `Products tracked across ${o.counts.stores} store${o.counts.stores === 1 ? "" : "s"}` },
-    { v: o.counts.opportunities, l: "Opportunities to review" },
+    { v: o.counts.today, l: t("statMoves"), s: bars(o.series.competitorMoves, "#1C2430") },
+    { v: o.counts.atRisk, l: t("statAtRisk"), s: bars(o.series.marginAlerts, "#C8412A"), alarm: o.counts.atRisk > 0 },
+    { v: o.counts.products, l: t("statProducts", { n: o.counts.stores, s: o.counts.stores === 1 ? "" : "s" }) },
+    { v: o.counts.opportunities, l: t("statOpps") },
   ].map((s) => `<div class="stat ${s.alarm ? "alarm" : ""}"><div class="v">${s.v}${s.s || ""}</div><div class="l">${s.l}</div></div>`).join("");
 
-  $("#today-needs").innerHTML = o.needsYou.length ? o.needsYou.slice(0, 5).map((e) => eventRow(e)).join("") : `<div class="empty"><strong>All clear</strong>No margin or supplier problems right now.</div>`;
-  $("#today-risk").innerHTML = o.atRisk.length ? o.atRisk.map(riskRow).join("") : `<div class="empty"><strong>Margins look healthy</strong>${o.counts.watch ? "Every guarded product is above your minimum." : "Add products in Margins to guard them."}</div>`;
+  $("#today-needs").innerHTML = o.needsYou.length ? o.needsYou.slice(0, 5).map((e) => eventRow(e)).join("") : `<div class="empty"><strong>${t("emptyAllClear")}</strong>${t("emptyAllClearBody")}</div>`;
+  $("#today-risk").innerHTML = o.atRisk.length ? o.atRisk.map(riskRow).join("") : `<div class="empty"><strong>${t("emptyMarginsHealthy")}</strong>${o.counts.watch ? t("emptyMarginsHealthyBody") : t("emptyMarginsAdd")}</div>`;
 }
 
 async function loadNeeds() {
   const list = (await api("/api/events?limit=300")).filter((e) => (e.severity === "bad" || e.severity === "warn") && e.type !== "brief");
-  $("#needs-list").innerHTML = list.length ? list.map((e) => eventRow(e)).join("") : `<div class="empty"><strong>Nothing needs you</strong>The crew will flag margin and supplier problems here.</div>`;
+  $("#needs-list").innerHTML = list.length ? list.map((e) => eventRow(e)).join("") : `<div class="empty"><strong>${t("emptyNothingNeeds")}</strong>${t("emptyNothingNeedsBody")}</div>`;
 }
 $("#clear-needs").onclick = async () => {
   const ids = $$("#needs-list .ev:not(.done)").map((r) => r.dataset.id);
   if (!ids.length) return;
   await api("/api/events/bulk", { method: "POST", body: { ids, status: "done" } });
-  toast(`Marked ${ids.length} as done`); loadNeeds(); refreshOverview();
+  toast(ids.length === 1 ? t("markedDoneOne") : t("markedDoneMany", { n: ids.length })); loadNeeds(); refreshOverview();
 };
 
 async function loadStores() {
@@ -535,54 +886,54 @@ async function loadStores() {
   if (!state.storeId && state.stores[0]) state.storeId = state.stores[0].id;
   $("#store-list").innerHTML = state.stores.map((s) => `<button class="store" type="button" data-store="${s.id}" aria-pressed="${s.id === state.storeId}">
     <div class="n">${esc(s.name)}</div>
-    <div class="muted" style="font-size:13.5px">${s.productCount} products, average ${money(s.avgPrice, s.currency || cur())}</div>
-    <div class="muted" style="font-size:13px">${s.outOfStock} sold out, ${s.onSale} on sale, ${s.lastChecked ? `checked ${when(s.lastChecked)}` : "waiting for first check"}</div>
+    <div class="muted" style="font-size:13.5px">${t("storeProducts", { n: s.productCount, m: money(s.avgPrice, s.currency || cur()) })}</div>
+    <div class="muted" style="font-size:13px">${s.lastChecked ? t("storeStockChecked", { o: s.outOfStock, s: s.onSale, w: when(s.lastChecked) }) : t("storeStockWaiting", { o: s.outOfStock, s: s.onSale })}</div>
     ${s.lastError ? `<div class="err">${esc(s.lastError)}</div>` : ""}
-  </button>`).join("") || `<div class="panel empty" style="margin-bottom:10px"><strong>No competitors yet</strong>Paste a store URL below.</div>`;
+  </button>`).join("") || `<div class="panel empty" style="margin-bottom:10px"><strong>${t("noCompetitors")}</strong>${t("pasteStoreBelow")}</div>`;
   $$("[data-store]").forEach((b) => b.onclick = () => { state.storeId = Number(b.dataset.store); loadStores(); });
   await loadProducts();
 }
 async function loadProducts() {
   const s = state.stores.find((x) => x.id === state.storeId);
-  $("#store-title").textContent = s ? s.name : "Products";
+  $("#store-title").textContent = s ? s.name : t("productsTitle");
   state.products = s ? await api(`/api/stores/${s.id}/products`) : [];
   renderProducts();
 }
 function renderProducts() {
   const q = $("#product-search").value.toLowerCase();
   const rows = state.products.filter((p) => !q || p.title.toLowerCase().includes(q) || (p.productType || "").toLowerCase().includes(q));
-  if (!rows.length) { $("#product-table").innerHTML = `<div class="empty">${state.products.length ? "No products match your search." : "Products appear here after the first check."}</div>`; return; }
-  $("#product-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Product</th><th class="hide-sm">Type</th><th class="num">Price</th><th class="hide-sm">Last 30 changes</th><th>Stock</th></tr></thead><tbody>${rows.map((p) => {
+  if (!rows.length) { $("#product-table").innerHTML = `<div class="empty">${state.products.length ? t("noProductsMatch") : t("productsAfterCheck")}</div>`; return; }
+  $("#product-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>${t("thProduct")}</th><th class="hide-sm">${t("thType")}</th><th class="num">${t("thPrice")}</th><th class="hide-sm">${t("thChanges")}</th><th>${t("thStock")}</th></tr></thead><tbody>${rows.map((p) => {
     const h = (p.history || []).map((x) => x.price);
     const first = h.find((x) => x != null), trend = first && p.price ? p.price - first : 0;
     return `<tr><td><div class="pname">${thumb(p.image, p.title)}<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></div></td>
       <td class="muted hide-sm">${esc(p.productType || "")}</td>
       <td class="num"><strong>${money(p.price, p.currency)}</strong>${p.compareAt ? `<span class="strike">${money(p.compareAt, p.currency)}</span>` : ""}</td>
-      <td class="hide-sm">${spark(h, { color: trend < 0 ? "#C8412A" : trend > 0 ? "#1F8A5B" : "#66717F" }) || '<span class="muted">steady</span>'}</td>
-      <td>${p.available ? '<span class="tag s-good">In stock</span>' : '<span class="tag s-bad">Sold out</span>'}</td></tr>`;
+      <td class="hide-sm">${spark(h, { color: trend < 0 ? "#C8412A" : trend > 0 ? "#1F8A5B" : "#66717F" }) || `<span class="muted">${t("steady")}</span>`}</td>
+      <td>${p.available ? '<span class="tag s-good">${t("inStock")}</span>' : '<span class="tag s-bad">${t("soldOut")}</span>'}</td></tr>`;
   }).join("")}</tbody></table></div>`;
 }
 $("#product-search").oninput = renderProducts;
 $("#add-store").onsubmit = async (ev) => {
   ev.preventDefault();
   const f = new FormData(ev.target);
-  try { const s = await api("/api/stores", { method: "POST", body: { url: f.get("url") } }); toast(`Watching ${s.name}`); ev.target.reset(); state.storeId = s.id; loadStores(); }
+  try { const s = await api("/api/stores", { method: "POST", body: { url: f.get("url") } }); toast(t("watchingName", { n: s.name })); ev.target.reset(); state.storeId = s.id; loadStores(); }
   catch (e) { toast(e.message); }
 };
 
 async function loadWatch() {
   const list = await api("/api/watch");
-  if (!list.length) { $("#watch-table").innerHTML = `<div class="empty"><strong>No products guarded yet</strong>Paste a supplier link and your price below. No store needed: try "what if I sold this at $29.99?"</div>`; return; }
-  $("#watch-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Product</th><th class="num hide-sm">Supplier cost</th><th class="hide-sm">Cost trend</th><th class="num hide-sm">Your price</th><th class="num hide-sm">Profit</th><th style="min-width:120px">Margin</th><th class="num">Price for minimum</th><th></th></tr></thead><tbody>${list.map((w) => {
+  if (!list.length) { $("#watch-table").innerHTML = `<div class="empty"><strong>${t("noGuarded")}</strong>${t("noGuardedBody")}</div>`; return; }
+  $("#watch-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>${t("thProduct")}</th><th class="num hide-sm">${t("thSupplierCost")}</th><th class="hide-sm">${t("thCostTrend")}</th><th class="num hide-sm">${t("thYourPrice")}</th><th class="num hide-sm">${t("thProfit")}</th><th style="min-width:120px">${t("thMargin")}</th><th class="num">${t("thPriceMin")}</th><th></th></tr></thead><tbody>${list.map((w) => {
     const costs = w.costHistory.map((x) => x.price);
-    return `<tr><td><div class="pname">${thumb(w.image, w.name)}<div>${w.supplierUrl ? `<a href="${esc(w.supplierUrl)}" target="_blank" rel="noopener">${esc(w.name)}</a>` : esc(w.name)}${w.supplierAvailable ? "" : '<div><span class="tag s-bad">Supplier out of stock</span></div>'}${w.lastError ? `<div class="muted" style="font-size:12.5px">${esc(w.lastError)}</div>` : ""}</div></div></td>
+    return `<tr><td><div class="pname">${thumb(w.image, w.name)}<div>${w.supplierUrl ? `<a href="${esc(w.supplierUrl)}" target="_blank" rel="noopener">${esc(w.name)}</a>` : esc(w.name)}${w.supplierAvailable ? "" : '<div><span class="tag s-bad">${t("supplierOOS")}</span></div>'}${w.lastError ? `<div class="muted" style="font-size:12.5px">${esc(w.lastError)}</div>` : ""}</div></div></td>
       <td class="num hide-sm">${money(w.supplierCost, w.currency)}${w.costChangePct ? `<div class="${w.costChangePct > 0 ? "down" : "up"}" style="font-size:12.5px">${w.costChangePct > 0 ? "+" : ""}${w.costChangePct}%</div>` : ""}</td>
-      <td class="hide-sm">${spark(costs, { color: w.costChangePct > 0 ? "#C8412A" : "#1F8A5B" }) || '<span class="muted">steady</span>'}</td>
+      <td class="hide-sm">${spark(costs, { color: w.costChangePct > 0 ? "#C8412A" : "#1F8A5B" }) || `<span class="muted">${t("steady")}</span>`}</td>
       <td class="num hide-sm">${money(w.sellPrice, w.currency)}</td>
       <td class="num hide-sm ${w.margin.profit < 0 ? "down" : ""}">${money(w.margin.profit, w.currency)}</td>
       <td><strong class="${w.margin.marginPct < w.minMarginPct ? "down" : ""}">${w.margin.marginPct}%</strong>${marginMeter(w.margin.marginPct, w.minMarginPct)}</td>
-      <td class="num">${w.margin.marginPct < w.minMarginPct ? `<strong>${money(w.targetPrice, w.currency)}</strong>` : '<span class="muted">on target</span>'}</td>
-      <td><button class="btn ghost small" data-unwatch="${w.id}" type="button" aria-label="Stop guarding ${esc(w.name)}">Remove</button></td></tr>`;
+      <td class="num">${w.margin.marginPct < w.minMarginPct ? `<strong>${money(w.targetPrice, w.currency)}</strong>` : `<span class="muted">${t("onTarget")}</span>`}</td>
+      <td><button class="btn ghost small" data-unwatch="${w.id}" type="button" aria-label="${t("stopGuarding", { n: esc(w.name) })}">${t("removeBtn")}</button></td></tr>`;
   }).join("")}</tbody></table></div>`;
   $$("[data-unwatch]").forEach((b) => b.onclick = async () => { try { await api(`/api/watch/${b.dataset.unwatch}`, { method: "DELETE" }); loadWatch(); refreshOverview(); } catch (e) { toast(e.message); } });
 }
@@ -592,7 +943,7 @@ $("#add-watch").onsubmit = async (ev) => {
   const isUrl = /^https?:\/\//.test(f.supplier) || /\.[a-z]{2,}\//i.test(f.supplier);
   const body = { supplierUrl: isUrl ? f.supplier : null, name: isUrl ? undefined : f.supplier, sellPrice: Number(f.sellPrice), shippingCost: Number(f.shippingCost || 0), adCost: Number(f.adCost || 0) };
   if (f.supplierCost) body.supplierCost = Number(f.supplierCost);
-  try { const w = await api("/api/watch", { method: "POST", body }); toast(`Guarding ${w.name}`); ev.target.reset(); loadWatch(); refreshOverview(); }
+  try { const w = await api("/api/watch", { method: "POST", body }); toast(t("guardingName", { n: w.name })); ev.target.reset(); loadWatch(); refreshOverview(); }
   catch (e) { toast(e.message); }
 };
 
@@ -601,31 +952,33 @@ async function loadOpps() {
   $("#opps").innerHTML = list.length ? list.map((e) => {
     const d = e.detail || {}, score = Math.round(d.score || 0);
     return `<article class="opp" data-id="${e.id}">
-      <div class="score" aria-label="Score ${score} of 10">${Array.from({ length: 10 }, (_, i) => `<i class="${i < score ? "on" : ""}"></i>`).join("")}</div>
+      <div class="score" aria-label="${t("scoreOf", { n: score })}">${Array.from({ length: 10 }, (_, i) => `<i class="${i < score ? "on" : ""}"></i>`).join("")}</div>
       <h3>${esc(e.title.replace(/^Opportunity:\s*/, ""))}</h3>
-      <div class="muted">${(d.stores || []).map(esc).join(", ")}${d.priceRange ? `, selling at ${money(d.priceRange[0], d.currency)} to ${money(d.priceRange[1], d.currency)}` : ""}</div>
+      <div class="muted">${(d.stores || []).map(esc).join(", ")}${d.priceRange ? t("sellingAt", { a: money(d.priceRange[0], d.currency), b: money(d.priceRange[1], d.currency) }) : ""}</div>
       <p style="margin:0">${esc(d.why)}</p>
       <div class="action">${esc(d.action)}</div>
       <div class="chips">${(d.signals || []).map((s) => `<span class="chip" style="cursor:default">${esc(s)}</span>`).join("")}</div>
-      ${e.status === "new" ? `<div class="acts" style="display:flex;gap:6px"><button class="btn small" data-status="done" type="button">Worth testing</button><button class="btn ghost small" data-status="dismissed" type="button">Not for me</button></div>` : `<div class="muted" style="font-size:13px">${e.status === "done" ? "Marked worth testing" : "Dismissed"}</div>`}
+      ${e.status === "new" ? `<div class="acts" style="display:flex;gap:6px"><button class="btn small" data-status="done" type="button">${t("worthTesting")}</button><button class="btn ghost small" data-status="dismissed" type="button">${t("notForMe")}</button></div>` : `<div class="muted" style="font-size:13px">${e.status === "done" ? t("markedWorth") : t("dismissed")}</div>`}
     </article>`;
-  }).join("") : `<div class="panel empty"><strong>No opportunities yet</strong>The Scout needs a few days of competitor data. It looks for products several stores sell, sell-outs, restocks and price rises.</div>`;
+  }).join("") : `<div class="panel empty"><strong>${t("noOpps")}</strong>${t("noOppsBody")}</div>`;
 }
 
 async function loadActivity() {
   const types = state.overview?.eventTypes || {};
-  $("#type-chips").innerHTML = [`<button class="chip" type="button" data-type="" aria-pressed="${!state.typeFilter}">All</button>`, ...Object.entries(types).map(([k, v]) => `<button class="chip" type="button" data-type="${k}" aria-pressed="${state.typeFilter === k}">${esc(v)}</button>`)].join("");
+  $("#type-chips").innerHTML = [`<button class="chip" type="button" data-type="" aria-pressed="${!state.typeFilter}">${t("allChip")}</button>`, ...Object.entries(types).map(([k, v]) => `<button class="chip" type="button" data-type="${k}" aria-pressed="${state.typeFilter === k}">${esc(v)}</button>`)].join("");
   $$("[data-type]").forEach((b) => b.onclick = () => { state.typeFilter = b.dataset.type || null; loadActivity(); });
   const list = await api(`/api/events?limit=200${state.typeFilter ? `&types=${state.typeFilter}` : ""}`);
-  $("#activity-list").innerHTML = list.length ? list.map((e) => eventRow(e, false)).join("") : `<div class="empty">Nothing here yet.</div>`;
+  $("#activity-list").innerHTML = list.length ? list.map((e) => eventRow(e, false)).join("") : `<div class="empty">${t("nothingHere")}</div>`;
   const [logs, runs] = await Promise.all([api("/api/logs"), api("/api/runs")]);
   const lines = logs.length ? logs.slice().reverse() : runs.map((r) => `${new Date(r.ts).toLocaleString()}  Decision: ${r.decision}\n   ${r.ok ? "✓" : "✗"} ${r.summary}`);
-  $("#log").innerHTML = lines.length ? lines.map((l) => esc(l).replace(/(Decision: .*)/, '<span class="dec">$1</span>').replace(/(✓.*)/, '<span class="ok">$1</span>').replace(/(✗.*)/, '<span class="bad">$1</span>')).join("\n").replace(/\n/g, "<br>") : "The crew hasn't run yet.";
+  $("#log").innerHTML = lines.length ? lines.map((l) => esc(l).replace(/(Decision: .*)/, '<span class="dec">$1</span>').replace(/(✓.*)/, '<span class="ok">$1</span>').replace(/(✗.*)/, '<span class="bad">$1</span>')).join("\n").replace(/\n/g, "<br>") : t("crewNotRun");
 }
 
 const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "MXN", "BRL", "COP", "ARS", "CLP", "PEN", "CRC", "INR", "JPY"];
 async function loadSetup() {
   const st = await api("/api/settings");
+  const newLang = resolveLang(st.language);
+  if (newLang !== uiLang) { uiLang = newLang; applyI18n(); }
   const f = $("#setup-profile");
   f.currency.innerHTML = CURRENCIES.map((c) => `<option ${c === st.currency ? "selected" : ""}>${c}</option>`).join("");
   f.niche.value = st.niche || "";
@@ -635,22 +988,22 @@ async function loadSetup() {
   $("#step-1").classList.toggle("done", !!st.niche);
   const o = state.overview || (await api("/api/overview"));
   const configured = !!(o.counts.stores || o.counts.watch);
-  $("#setup-title").textContent = configured ? "Your setup" : "Let's set up your crew.";
+  $("#setup-title").textContent = configured ? t("yourSetup") : t("setupTitle");
   $("#setup-intro").textContent = configured
-    ? `Pricehawk is watching ${o.counts.stores} competitor${o.counts.stores === 1 ? "" : "s"} and ${o.counts.watch} product${o.counts.watch === 1 ? "" : "s"}. Change anything below; it applies from the next check.`
-    : 'A few quick steps. No store needed: you can watch competitors and test "what if I sold this" numbers before you sell anything.';
-  $("#setup-profile button[type=submit]").textContent = configured ? "Save" : "Save and continue";
-  $("#setup-finish").textContent = configured ? "Check now" : "Start the crew";
+    ? t("setupConfigured", { s: o.counts.stores, c: uiLang === "es" ? (o.counts.stores === 1 ? "" : "es") : (o.counts.stores === 1 ? "" : "s"), w: o.counts.watch, p: o.counts.watch === 1 ? "" : "s" })
+    : t("setupIntro");
+  $("#setup-profile button[type=submit]").textContent = configured ? t("save") : t("saveContinue");
+  $("#setup-finish").textContent = configured ? t("checkNow") : t("startCrew");
   $("#step-2").classList.toggle("done", o.counts.stores > 0);
   $("#step-3").classList.toggle("done", o.counts.watch > 0);
   const box = $("#brain-box");
   if (o.brainMode === "off") {
     box.className = "brain";
-    box.innerHTML = `<strong>Pricehawk works without AI.</strong> It will track prices, stock and margins and rank opportunities with simple rules.
-      <p style="margin:8px 0 0">To get written briefs and smarter picks on the Claude plan you already have: install <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>, run <code>claude</code> once to sign in, then restart Pricehawk.</p>`;
+    box.innerHTML = `<strong>${t("brainOffTitle")}</strong> ${t("brainOffBody")}
+      <p style="margin:8px 0 0">${t("brainOffCta")}</p>`;
   } else {
     box.className = "brain on";
-    box.innerHTML = `<strong>✓ Claude is connected</strong> (${esc(o.brain)}). Your crew will write briefs and judge opportunities in your language.`;
+    box.innerHTML = `<strong>${t("brainOnTitle")}</strong> (${esc(o.brain)}). ${t("brainOnBody")}`;
   }
 }
 $("#setup-profile").onsubmit = async (ev) => {
@@ -658,6 +1011,7 @@ $("#setup-profile").onsubmit = async (ev) => {
   const f = Object.fromEntries(new FormData(ev.target));
   try {
     await api("/api/settings", { method: "POST", body: { niche: f.niche, currency: f.currency, language: f.language, minMarginPct: Number(f.minMarginPct) } });
+    uiLang = resolveLang(f.language); applyI18n();
     $("#step-1").classList.add("done");
     $("#step-2").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     $("#setup-stores").urls.focus();
@@ -666,16 +1020,16 @@ $("#setup-profile").onsubmit = async (ev) => {
 $("#setup-stores").onsubmit = async (ev) => {
   ev.preventDefault();
   const urls = ev.target.urls.value.split(/[\s,]+/).map((u) => u.trim()).filter(Boolean);
-  if (!urls.length) return toast("Paste at least one store address");
+  if (!urls.length) return toast(t("pasteStore"));
   const btn = ev.target.querySelector("button[type=submit]");
-  btn.disabled = true; btn.textContent = "Checking stores…";
+  btn.disabled = true; btn.textContent = t("checkingStores");
   const out = $("#store-results");
   for (const url of urls) {
-    const li = document.createElement("li"); li.textContent = `${url}: checking…`; out.append(li);
-    try { const st = await api("/api/stores", { method: "POST", body: { url } }); li.className = "ok"; li.textContent = `${st.name} added (${st.platform})`; }
+    const li = document.createElement("li"); li.textContent = t("checkingUrl", { u: url }); out.append(li);
+    try { const st = await api("/api/stores", { method: "POST", body: { url } }); li.className = "ok"; li.textContent = t("storeAdded", { n: st.name, p: st.platform }); }
     catch (e) { li.className = "no"; li.textContent = `${url}: ${e.message}`; }
   }
-  btn.disabled = false; btn.textContent = "Add stores"; ev.target.reset();
+  btn.disabled = false; btn.textContent = t("addStores"); ev.target.reset();
   if ($$("#store-results .ok").length) $("#step-2").classList.add("done");
   refreshOverview();
 };
@@ -685,32 +1039,32 @@ $("#setup-product").onsubmit = async (ev) => {
   const isUrl = /^https?:\/\//.test(f.supplier) || /\.[a-z]{2,}\//i.test(f.supplier);
   const body = { supplierUrl: isUrl ? f.supplier : null, name: isUrl ? undefined : f.supplier, sellPrice: Number(f.sellPrice), shippingCost: Number(f.shippingCost || 0), adCost: Number(f.adCost || 0) };
   if (f.supplierCost) body.supplierCost = Number(f.supplierCost);
-  if (!isUrl && !f.supplierCost) return toast("Without a link, add the cost so the margin can be calculated");
+  if (!isUrl && !f.supplierCost) return toast(t("noLinkCost"));
   const btn = ev.target.querySelector("button[type=submit]");
-  btn.disabled = true; btn.textContent = "Reading supplier…";
+  btn.disabled = true; btn.textContent = t("readingSupplier");
   try {
     const w = await api("/api/watch", { method: "POST", body });
     const list = await api("/api/watch");
     const v = list.find((x) => x.id === w.id);
     const li = document.createElement("li"); li.className = "ok";
-    li.textContent = `${w.name}: cost ${money(w.supplierCost)}, margin ${v ? v.margin.marginPct : "?"}%`;
+    li.textContent = t("productCostMargin", { n: w.name, c: money(w.supplierCost), m: v ? v.margin.marginPct : "?" });
     $("#product-results").append(li);
     $("#step-3").classList.add("done");
     ev.target.reset(); ev.target.shippingCost.value = 0; ev.target.adCost.value = 0;
   } catch (e) {
     const li = document.createElement("li"); li.className = "no";
-    li.textContent = `${e.message}${isUrl ? " Tip: type the cost yourself and try again." : ""}`;
+    li.textContent = `${e.message}${isUrl ? t("costTip") : ""}`;
     $("#product-results").append(li);
   }
-  btn.disabled = false; btn.textContent = "Add product";
+  btn.disabled = false; btn.textContent = t("addProduct");
   refreshOverview();
 };
 $$("[data-skip]").forEach((b) => (b.onclick = () => $(`#step-${b.dataset.skip}`).scrollIntoView({ behavior: "smooth", block: "start" })));
 $("#setup-finish").onclick = async () => {
   const o = await api("/api/overview");
-  if (!o.counts.stores && !o.counts.watch) return toast("Add at least one competitor or one product first");
+  if (!o.counts.stores && !o.counts.watch) return toast(t("addFirst"));
   await api("/api/run", { method: "POST" }).catch(() => {});
-  toast("The crew is checking everything now. The first check saves a baseline; changes show up from the next one.");
+  toast(t("crewChecking"));
   show("today");
 };
 $("#setup-btn").onclick = () => show("setup");
@@ -726,16 +1080,18 @@ function show(tab) {
 }
 $$("nav [role=tab]").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
 $("#run-btn").onclick = async () => {
-  try { const r = await api("/api/run", { method: "POST" }); toast(r.ok ? "Checking competitors and suppliers now" : r.message); refreshOverview(); }
+  try { const r = await api("/api/run", { method: "POST" }); toast(r.ok ? t("checkingNow") : r.message); refreshOverview(); }
   catch (e) { toast(e.message); }
 };
 
-refreshOverview().then(() => {
+loadUiLang()
+  .then(() => refreshOverview())
+  .then(() => {
   const o = state.overview;
   const firstRun = !o.demo && !o.counts.stores && !o.counts.watch;
   const wanted = location.hash.slice(1);
   show(firstRun ? "setup" : wanted in loaders ? wanted : "today");
-}).catch((e) => { $("#status-text").textContent = "Can't reach Pricehawk. Is it running?"; });
+}).catch((e) => { $("#status-text").textContent = t("cantReach"); });
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t in loaders) show(t); });
 setInterval(() => { refreshOverview().catch(() => {}); }, 30_000);
 </script>
